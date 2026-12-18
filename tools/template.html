@@ -250,6 +250,53 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 .replay:hover{transform:scale(1.07);box-shadow:0 0 40px color-mix(in srgb,var(--a) 50%,transparent)}
 #confetti{position:fixed;inset:0;z-index:30;pointer-events:none}
 
+
+.dense{padding-top:5.6rem;padding-bottom:3.6rem}
+.person .phead,.phead{display:flex;align-items:center;gap:1.4rem;margin-bottom:1rem}
+.phead .av{width:4.4rem;height:4.4rem;border-radius:50%;display:grid;place-items:center;font:700 1.9rem var(--sans);color:#06080f;background:var(--pc);box-shadow:0 0 0 .35rem color-mix(in srgb,var(--pc) 22%,transparent),0 0 36px color-mix(in srgb,var(--pc) 50%,transparent)}
+.pname{font-size:4.8rem;color:var(--pc);line-height:1}
+.ptag{font:.8rem var(--mono);letter-spacing:.14em;color:var(--mut);text-transform:uppercase;align-self:flex-end;padding-bottom:.6rem}
+.pcm{padding:1rem 1.3rem .8rem}.pcm .hm{min-width:40rem}
+.pcm .l1{background:color-mix(in srgb,var(--pc) 26%,#151b2b)}.pcm .l2{background:color-mix(in srgb,var(--pc) 50%,#151b2b)}.pcm .l3{background:color-mix(in srgb,var(--pc) 76%,#151b2b)}.pcm .l4{background:var(--pc);box-shadow:0 0 10px color-mix(in srgb,var(--pc) 60%,transparent)}
+.p3{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:1rem;margin-top:1rem}
+.p3 .card{padding:1.1rem 1.3rem}
+.p3 h3{font:600 .7rem var(--mono);letter-spacing:.2em;color:var(--pc);text-transform:uppercase;margin-bottom:.8rem}
+.pc1 ul{list-style:none;display:flex;flex-direction:column;gap:.38rem;font-size:.86rem}
+.pc1 li{display:flex;justify-content:space-between;gap:.6rem;border-bottom:1px solid var(--line);padding-bottom:.32rem}
+.pc1 li span{color:var(--mut)}.pc1 li b{font:500 .82rem var(--mono)}
+.pl{color:#39d353;font-style:normal}.mi{color:#f87171;font-style:normal}
+.mb{display:grid;grid-template-columns:auto 8.5rem 1fr 3.2rem;gap:.7rem;align-items:center;margin:.5rem 0;font-size:.88rem}
+.pc2 .mb{grid-template-columns:7.6rem 1fr 3rem}
+.mb .pos{font:700 1rem var(--sans);color:rgba(255,255,255,.28)}
+.mb .track{height:.6rem;border-radius:1rem;background:rgba(255,255,255,.07);overflow:hidden}
+.mb .track i{display:block;height:100%;border-radius:1rem;background:linear-gradient(90deg,var(--a),var(--b));animation:grow 1.1s cubic-bezier(.2,.8,.2,1)}
+.pc2 .track i{background:var(--pc)}
+.mb b{font:500 .8rem var(--mono);text-align:right}
+@keyframes grow{from{width:0}}
+.th2{margin-bottom:.65rem}.th2 .t{display:flex;justify-content:space-between;font-size:.9rem}.th2 .t span{font:.72rem var(--mono);color:var(--mut)}
+.th2 .q{font:.74rem var(--mono);color:var(--mut);margin-top:.2rem;line-height:1.35}
+.theme-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:2rem;margin-top:.6rem;align-items:start}
+#thList{display:flex;flex-direction:column;gap:.55rem}
+.th{all:unset;cursor:pointer;display:grid;grid-template-columns:2rem 13rem 1fr 3rem;gap:.9rem;align-items:center;padding:.65rem .9rem;border-radius:.9rem;border:1px solid transparent;transition:.25s}
+.th:hover{background:var(--glass)}.th.on{background:var(--glass);border-color:rgba(255,255,255,.22)}
+.th .pos{font:700 1.4rem var(--sans);color:rgba(255,255,255,.25)}.th.on .pos{color:var(--a)}
+.th .nm{font-size:1.1rem;font-weight:500}.th .ct{font:600 1rem var(--mono);text-align:right}
+.th .track{height:.7rem;border-radius:1rem;background:rgba(255,255,255,.07);overflow:hidden;display:block}
+.th .track i{display:block;height:100%;border-radius:1rem;background:linear-gradient(90deg,var(--a),var(--b));animation:grow 1s cubic-bezier(.2,.8,.2,1)}
+.feed{padding:1.4rem 1.6rem;font-family:var(--mono);min-height:19rem}
+.feedh{font-size:.85rem;color:var(--mut);margin-bottom:1.1rem}.feedh b{color:var(--a)}
+.ln{font-size:.88rem;line-height:1.5;margin-bottom:.9rem;padding-left:1.2rem;position:relative;animation:fadein .5s}
+.ln span{position:absolute;left:0;color:#39d353}.feedf{margin-top:1.2rem;font-size:.72rem;color:var(--mut)}
+@keyframes fadein{from{opacity:0;transform:translateX(.8rem)}}
+.cloud{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;align-items:center;justify-content:center;margin-top:1.4rem;max-width:80rem;min-height:22rem}
+.wd{font-weight:700;letter-spacing:-.03em;cursor:default;transition:transform .25s,filter .25s;animation:popin .7s cubic-bezier(.3,1.5,.5,1) both,floaty 6s ease-in-out infinite alternate;line-height:1.1}
+.wd:hover{transform:scale(1.18);filter:drop-shadow(0 0 16px currentColor);opacity:1!important}
+@keyframes popin{from{opacity:0;transform:scale(.3)}}
+@keyframes floaty{to{transform:translateY(-.35rem)}}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:.4rem}
+.tech-grid .mb{grid-template-columns:1.6rem 10rem 1fr 3.4rem;margin:.65rem 0;font-size:.98rem}
+.hstats.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.p3,.theme-grid,.tech-grid{grid-template-columns:1fr}.th{grid-template-columns:1.5rem 8rem 1fr 2.5rem}.pname{font-size:3rem}.phead{flex-wrap:wrap}}
 @media (max-width:900px){
   html{font-size:13px}
   .slide{padding:6rem 1.4rem 5rem;overflow-y:auto;justify-content:flex-start}
@@ -304,7 +351,7 @@ const wkendN=C.wd[5]+C.wd[6];
 
 /* ---------- slide templates ---------- */
 const slides=[];
-const S=(cls,html,theme)=>slides.push({cls,html,theme});
+const S=(cls,html,theme,h={})=>slides.push({cls,html,theme,...h});
 
 S('s-intro',`
 <div class="term rv" style="--d:0"><b>$</b> <span id="typed"></span><span class="cursor"></span></div>
@@ -315,31 +362,31 @@ S('s-intro',`
 <div class="go rv" style="--d:5">PRESIONA → PARA EMPEZAR <span>⟶</span></div>`,['#22d3ee','#a78bfa']);
 
 S('',`
-<div class="kick rv">01 · el año en números</div>
+<div class="kick rv">el año en números</div>
 <h2 class="rv" style="--d:1">Este fue <span class="g">nuestro 2026</span></h2>
 <div class="tiles">
  <div class="card tile rv" style="--d:2"><div class="t">Tickets atendidos</div><div class="n g" data-count="${T.total}">0</div><div class="l">${T.closed} ya están cerrados</div></div>
- <div class="card tile rv" style="--d:3"><div class="t">Commits</div><div class="n g" data-count="${C.total}">0</div><div class="l">en las ramas acordadas, sin merges</div></div>
+ <div class="card tile rv" style="--d:3"><div class="t">Commits únicos</div><div class="n g" data-count="${C.total}">0</div><div class="l">únicos · ${fmt(C.rawTotal)} contando copias entre ramas</div></div>
  <div class="card tile rv" style="--d:4"><div class="t">Repositorios</div><div class="n g" data-count="${reposN}">0</div><div class="l">de ayudando a iJurídica</div></div>
  <div class="card tile rv" style="--d:5"><div class="t">Días con commits</div><div class="n g" data-count="${C.activeDays}">0</div><div class="l">días distintos del año</div></div>
 </div>
 <div class="ratio rv" style="--d:6">→ por cada ticket, el equipo hizo <b>${fmt(C.total/T.total,1)}</b> commits.</div>`,['#22d3ee','#60a5fa']);
 
 S('',`
-<div class="kick rv">02 · tickets mes a mes</div>
+<div class="kick rv">tickets mes a mes</div>
 <h2 class="rv" style="--d:1">${cap(peakM.map(i=>MESL[i]).join(' y '))} fue${peakM.length>1?'ron':''} <span class="g">lo más movido</span>
 <small>${T.months[peakM[0]]} tickets abiertos ${peakM.length>1?'en cada uno':''}. El soporte arrancó en febrero con ${T.months[1]} y diciembre va en ${T.months[11]}, con el mes aún sin terminar.</small></h2>
 <div class="chart rv" style="--d:2">${T.months.map((v,i)=>`<div class="col ${peakM.includes(i)?'peak':''}" data-tip="<b>${MESL[i]}</b><br>${v} tickets"><div class="v">${v}</div><div class="bar vfill" data-v="${v/Math.max(...T.months)*100}" style="--d:${i}"></div><div class="m">${MES[i]}</div></div>`).join('')}</div>`,['#a78bfa','#22d3ee']);
 
 S('',`
-<div class="kick rv">03 · productos con más tickets</div>
+<div class="kick rv">productos con más tickets</div>
 <h2 class="rv" style="--d:1"><span class="g">${sumTop[0]}</span> fue el #1<small>${fmt(sumTop[1]/T.total*100)}% de todos los tickets del año fueron sobre ${sumTop[0]}, incluyendo sus módulos.</small></h2>
 <div class="rank">${catList.slice(0,6).map(([k,v],i)=>`<div class="row rv" style="--d:${i+2}"><div class="pos">${i+1}</div><div class="nm">${tcat(k)}</div><div class="track"><div class="fillbar fill" data-vw="${v/sumTop[1]*100}" style="--d:${i}"></div></div><div class="ct" data-count="${v}">0</div></div>`).join('')}</div>
 <div class="chips rv" style="--d:9"><span class="chip mut">módulos de Ayudando →</span>${Object.entries(T.subs).map(([k,v])=>`<span class="chip">${k}<b>${v}</b></span>`).join('')}</div>`,['#f472b6','#a78bfa']);
 
 const closedPct=T.closed/T.total*100, R=96, LEN=2*Math.PI*R;
 S('',`
-<div class="kick rv">04 · cierre de tickets</div>
+<div class="kick rv">cierre de tickets</div>
 <h2 class="rv" style="--d:1">Cerramos <span class="g">${fmt(closedPct)}%</span> de todo lo que llegó</h2>
 <div class="res">
  <div class="donut rv" style="--d:2"><svg viewBox="0 0 220 220"><defs><linearGradient id="gr"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><circle class="bgc" cx="110" cy="110" r="${R}"/><circle class="fg" cx="110" cy="110" r="${R}" style="--len:${LEN};--off:${LEN*(1-closedPct/100)}"/></svg><div class="mid"><b class="g" data-count="${T.closed}">0</b><span>DE ${T.total} CERRADOS</span></div></div>
@@ -354,7 +401,7 @@ S('',`
 
 const maxT=tPeople[0][1].n;
 S('',`
-<div class="kick rv">05 · el equipo en tickets</div>
+<div class="kick rv">el equipo en tickets</div>
 <h2 class="rv" style="--d:1">Quién cargó <span class="g">con el soporte</span></h2>
 <div class="team">${tPeople.map(([n,p],i)=>`<div class="card person tilt rv" style="--d:${i+2};--pc:${COL[n]}"><div class="av">${n[0]}</div><div class="pn">${n}</div><div class="big" data-count="${p.n}">0</div><div class="u">tickets asignados</div><div class="track"><i class="fill" data-vw="${p.n/maxT*100}" style="--d:${i}"></i></div>
 <dl><dt>Cerrados</dt><dd>${p.n?fmt(p.closed/p.n*100):0}%</dd><dt>Mediana</dt><dd>${p.median!=null?p.median+' días':'—'}</dd><dt>Mismo día</dt><dd>${p.same}</dd><dt>Más en</dt><dd>${Object.keys(p.cats)[0]||'—'}</dd></dl></div>`).join('')}</div>
@@ -362,7 +409,7 @@ S('',`
 
 S('',`
 <div class="hm-head">
- <div><div class="kick rv">06 · tu año, día a día</div>
+ <div><div class="kick rv">tu año, día a día</div>
  <h2 class="rv" style="--d:1" id="hmTitle">Cada cuadro es <span class="g">un día de trabajo</span></h2></div>
  <div class="tabs rv" style="--d:2" id="tabs"><button class="on" data-m="commits">COMMITS</button><button data-m="tickets">TICKETS</button></div>
 </div>
@@ -373,31 +420,105 @@ S('',`
 
 const maxR=Math.max(...Object.values(C.byRepo));
 S('',`
-<div class="kick rv">07 · repositorios</div>
+<div class="kick rv">repositorios</div>
 <h2 class="rv" style="--d:1">Donde más <span class="g">se construyó</span><small>${fmt(Object.values(C.byRepo)[0]/C.total*100)}% de los commits cayeron en ${Object.keys(C.byRepo)[0]}. Cada barra se parte por autor.</small></h2>
 <div class="repos">${Object.entries(C.byRepo).map(([r,v],i)=>{const w=C.repoWho[r];return `<div class="repo rv" style="--d:${i+2}"><div class="pos">${i+1}</div><div class="nm">${r}<span class="br">⎇ ${repoBranch[r]||''}</span></div><div class="stack" style="width:${Math.max(v/maxR*100,4)}%">${Object.entries(w).sort((a,b)=>b[1]-a[1]).map(([n,x])=>`<i data-tip="<b>${n}</b><br>${x} commits en ${r}" data-vw="${x/v*100}" style="background:${COL[n]}"></i>`).join('')}</div><div class="ct" data-count="${v}">0</div></div>`}).join('')}</div>
 <div class="lg rv" style="--d:11">${Object.keys(GH).map(n=>`<span><i style="background:${COL[n]}"></i>${n}</span>`).join('')}</div>`,['#22d3ee','#34d399']);
 
 S('',`
-<div class="kick rv">08 · el código, por persona</div>
+<div class="kick rv">el código, por persona</div>
 <h2 class="rv" style="--d:1">Quién empujó <span class="g">más commits</span></h2>
 <div class="authors">${cPeople.map(([n,p],i)=>`<div class="card auth tilt rv" style="--d:${i+2};--pc:${COL[n]}"><div class="pos">#${i+1}</div><div class="nm">${n}</div><div class="gh">@${GH[n]}</div><div class="big" data-count="${p.total}">0</div><div class="pct">${fmt(p.total/C.total*100,1)}% del total</div>
 <ul><li><span>Días activos</span><b>${p.activeDays}</b></li><li><span>Día récord</span><b>${dshort(p.topDay)} · ${p.topDayN}</b></li><li><span>Repo favorito</span><b>${p.topRepo[0]}</b></li><li><span>Racha hábil</span><b>${p.streak} días</b></li></ul></div>`).join('')}</div>
 <div class="share rv" style="--d:7">${cPeople.map(([n,p])=>`<i data-tip="<b>${n}</b><br>${fmt(p.total/C.total*100,1)}%" data-vw="${p.total/C.total*100}" style="background:${COL[n]}"></i>`).join('')}</div>
-<div class="foot rv" style="--d:8">Cuenta commits sin merges, hora de Colombia. Un mismo día puede incluir trabajo acumulado.</div>`,['#a78bfa','#f472b6']);
+<div class="foot rv" style="--d:8">Commits únicos: un mismo cambio copiado a varias ramas cuenta una vez. Sin merges, hora de Colombia.</div>`,['#a78bfa','#f472b6']);
+
+/* ===== per-person, themes, words, tech ===== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dsel=w=>w==='Todos'?C.all:C.people[w];
+const NAMES=['Todos',...cPeople.map(([n])=>n)];
+function chips(id,cur){return `<div class="filters" id="${id}">`+NAMES.map(n=>`<button data-w="${n}" class="${n===cur?'on':''}" style="--pc:${COL[n]||'#eaf2ff'}">${n==='Todos'?'':'<i></i>'}${n}</button>`).join('')+'</div>'}
+function wireChips(id,fn){const el=$('#'+id);el.onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('button',el).forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.w)}}
+const h12b=h=>`${h%12||12}${h<12?'am':'pm'}`;
+function levels(map){const v=Object.values(map).filter(x=>x>0).sort((a,b)=>a-b),q=p=>v.length?v[Math.min(v.length-1,Math.floor(v.length*p))]:1,a=q(.35),b=q(.65),c=q(.9);
+  return x=>!x?0:x<=a?1:x<=b?2:x<=c?3:4}
+function gridHTML(map,unit){const lv=levels(map),first=new Date(2025,11,28);let cells='',months='';
+  for(let c=0;c<53;c++)for(let r=0;r<7;r++){const d=new Date(first);d.setDate(first.getDate()+c*7+r);
+    if(d.getFullYear()!==2026){cells+='<div class="cell em"></div>';continue}
+    const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,v=map[k]||0;
+    if(d.getDate()===1)months+=`<span style="grid-column:${c+1}">${MES[d.getMonth()]}</span>`;
+    cells+=`<div class="cell l${lv(v)}" style="--i:${c}" data-tip="<b>${v} ${unit}</b> · ${dlabel(k)}"></div>`}
+  return `<div class="hm"><div></div><div class="months">${months}</div><div class="dows"><span></span><span>Lun</span><span></span><span>Mié</span><span></span><span>Vie</span><span></span></div><div class="cells">${cells}</div></div>`}
+const showCells=el=>requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.cell:not(.em)',el).forEach(c=>c.classList.add('show'))));
+const hideCells=el=>$$('.cell',el).forEach(c=>c.classList.remove('show'));
+const topTh=p=>p.themes.filter(t=>!['Otros','Correcciones menores'].includes(t[0]));
+
+cPeople.forEach(([n,p],idx)=>{
+  const peakHr=p.hours.indexOf(Math.max(...p.hours)),tk=T.people[n]||{n:0};
+  const langs=Object.entries(p.langs).slice(0,5),lm=langs[0]?langs[0][1]:1;
+  const ths=topTh(p).slice(0,3);
+  const repos=Object.entries(p.repos).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  S('dense pslide',`
+<div class="kick rv" style="--pc:${COL[n]}">Perfil · @${GH[n]}</div>
+<div class="phead rv" style="--d:1;--pc:${COL[n]}"><div class="av">${n[0]}</div><h2 class="pname">${n}</h2><div class="ptag">#${idx+1} en commits · ${fmt(p.total/C.total*100,1)}% del equipo</div></div>
+<div class="card hmwrap pcm rv" style="--d:2;--pc:${COL[n]}">${gridHTML(p.days,'commits')}</div>
+<div class="p3" style="--pc:${COL[n]}">
+ <div class="card pc1 rv" style="--d:3"><h3>Números</h3><ul>
+  <li><span>Commits</span><b data-count="${p.total}">0</b></li><li><span>Días activos</span><b>${p.activeDays}</b></li>
+  <li><span>Líneas</span><b><em class="pl">+${fmt(p.add)}</em> <em class="mi">−${fmt(p.dele)}</em></b></li>
+  <li><span>Racha hábil</span><b>${p.streak} días</b></li><li><span>Día récord</span><b>${dshort(p.topDay)} · ${p.topDayN}</b></li>
+  <li><span>Hora favorita</span><b>${h12b(peakHr)}</b></li><li><span>Tickets asignados</span><b>${tk.n}</b></li></ul></div>
+ <div class="card pc2 rv" style="--d:4"><h3>Tecnologías</h3>${langs.map(([l,v],i)=>`<div class="mb"><span>${l}</span><div class="track"><i class="fill" data-vw="${v/lm*100}" style="--d:${i}"></i></div><b>${fmt(v)}</b></div>`).join('')}<div class="foot">archivos modificados</div></div>
+ <div class="card pc3 rv" style="--d:5"><h3>En qué trabajó</h3>${ths.map(t=>`<div class="th2"><div class="t"><b>${t[0]}</b><span>${t[1]} commits</span></div>${t[2][0]?`<div class="q">“${esc(t[2][0].slice(0,88))}${t[2][0].length>88?'…':''}”</div>`:''}</div>`).join('')}<div class="chips" style="margin-top:.8rem">${repos.map(([r,v])=>`<span class="chip">${r}<b>${v}</b></span>`).join('')}</div></div>
+</div>`,[COL[n],'#22d3ee'],{onEnter:el=>showCells(el),onLeave:el=>hideCells(el)});
+});
+
+let thWho='Todos',thSel=0;
+S('',`
+<div class="kick rv">sondeo de commits</div>
+<h2 class="rv" style="--d:1">¿En qué <span class="g">estuvimos metidos?</span><small>Cada commit clasificado por tema según su mensaje. Elige un tema y mira ejemplos reales.</small></h2>
+<div class="rv" style="--d:2">${chips('thChips','Todos')}</div>
+<div class="theme-grid rv" style="--d:3"><div id="thList"></div><div class="card feed" id="thFeed"></div></div>`,['#f472b6','#22d3ee'],{onEnter:()=>{thSel=0;renderThemes()}});
+function renderThemes(){const d=dsel(thWho),list=topTh(d).slice(0,7),mx=list[0]?list[0][1]:1;
+  $('#thList').innerHTML=list.map((t,i)=>`<button class="th ${i===thSel?'on':''}" data-i="${i}"><span class="pos">${i+1}</span><span class="nm">${t[0]}</span><span class="track"><i style="width:${t[1]/mx*100}%"></i></span><span class="ct">${t[1]}</span></button>`).join('');
+  const t=list[thSel]||list[0];
+  $('#thFeed').innerHTML=t?`<div class="feedh"><span class="mono">$ git log --grep</span> <b>${t[0]}</b></div>`+t[2].map(m=>`<div class="ln"><span>›</span>${esc(m.slice(0,120))}</div>`).join('')+`<div class="feedf">${t[1]} commits en este tema</div>`:'<div class="feedh">Sin datos</div>';}
+document.addEventListener('click',e=>{const b=e.target.closest('#thList .th');if(b){thSel=+b.dataset.i;renderThemes()}});
+
+let cwWho='Todos';
+S('',`
+<div class="kick rv">palabras más usadas</div>
+<h2 class="rv" style="--d:1">Nuestro año <span class="g">en palabras</span><small>Lo que más aparece en los mensajes de commit. Pasa el mouse sobre una palabra.</small></h2>
+<div class="rv" style="--d:2">${chips('cwChips','Todos')}</div>
+<div class="cloud rv" style="--d:3" id="cloud"></div>`,['#fbbf24','#34d399'],{onEnter:()=>renderCloud()});
+function renderCloud(){const w=dsel(cwWho).words.slice(0,38);if(!w.length)return;const mx=w[0][1],mn=w[w.length-1][1],pal=Object.values(COL);
+  const arr=w.map((x,i)=>({x,i,k:(i*7919)%w.length}));arr.sort((a,b)=>a.k-b.k);
+  $('#cloud').innerHTML=arr.map(({x:[word,v],i},j)=>`<span class="wd" style="font-size:${1.1+(v-mn)/((mx-mn)||1)*3.6}rem;color:${cwWho==='Todos'?pal[i%5]:COL[cwWho]};opacity:${.55+.45*(v-mn)/((mx-mn)||1)};animation-delay:${j*40}ms" data-tip="<b>${word}</b><br>${v} commits">${word}</span>`).join('')}
+
+let tcWho='Todos';
+S('',`
+<div class="kick rv">tecnologías</div>
+<h2 class="rv" style="--d:1">Top de <span class="g">tecnologías</span> trabajadas<small>Según los archivos que tocó cada commit y lo que mencionan sus mensajes.</small></h2>
+<div class="rv" style="--d:2">${chips('tcChips','Todos')}</div>
+<div class="tech-grid rv" style="--d:3"><div class="card panel"><h3>Lenguajes · archivos modificados</h3><div id="tcLang"></div></div><div class="card panel"><h3>Frameworks y herramientas · commits</h3><div id="tcStack"></div></div></div>
+<div class="hstats rv three" style="--d:4" id="tcStats"></div>`,['#22d3ee','#a78bfa'],{onEnter:()=>renderTech()});
+function renderTech(){const d=dsel(tcWho),l=Object.entries(d.langs).slice(0,7),s=Object.entries(d.stack).slice(0,8),lm=l[0]?l[0][1]:1,sm=s[0]?s[0][1]:1,col=tcWho==='Todos'?null:COL[tcWho];
+  const bar=(k,v,m,i)=>`<div class="mb"><span class="pos">${i+1}</span><span>${k}</span><div class="track"><i style="width:${v/m*100}%;${col?`background:${col}`:''}"></i></div><b>${fmt(v)}</b></div>`;
+  $('#tcLang').innerHTML=l.map(([k,v],i)=>bar(k,v,lm,i)).join('');$('#tcStack').innerHTML=s.map(([k,v],i)=>bar(k,v,sm,i)).join('');
+  $('#tcStats').innerHTML=[[fmt(d.add),'líneas añadidas'],[fmt(d.dele),'líneas eliminadas'],[fmt(d.files),'archivos modificados']].map(([n,t])=>`<div class="card hstat"><div class="n g">${n}</div><div class="l">${t}</div></div>`).join('')}
 
 const hmax=Math.max(...C.hours), wmax=Math.max(...C.wd);
 const peakH=C.hours.indexOf(hmax), peakD=C.wd.indexOf(wmax);
 const h12=h=>`${h%12||12}${h<12?'am':'pm'}`;
 S('',`
-<div class="kick rv">09 · el ritmo del equipo</div>
+<div class="kick rv">el ritmo del equipo</div>
 <h2 class="rv" style="--d:1">${fmt(officeN/C.total*100,1)}% de los commits fueron <span class="g">en horario laboral</span><small>Entre las 8am y las 5pm. Hora pico: ${h12(peakH)}. Día más activo: ${['lunes','martes','miércoles','jueves','viernes','sábado','domingo'][peakD]}. En fin de semana solo ${wkendN} commits.</small></h2>
 <div class="rhy"><div class="card panel rv" style="--d:2"><h3>Commits por hora del día</h3><div class="mini">${C.hours.map((v,h)=>`<div class="col ${h>=8&&h<17?'':'off'} ${h===peakH?'peak':''}" data-tip="<b>${h12(h)}</b><br>${v} commits"><div class="v">${v}</div><div class="bar vfill" data-v="${v/hmax*100}" style="--d:${h/2}"></div><div class="m">${h%3===0?h:''}</div></div>`).join('')}</div></div>
 <div class="card panel rv" style="--d:3"><h3>Por día de la semana</h3><div class="mini">${C.wd.map((v,i)=>`<div class="col ${i===peakD?'peak':''} ${i>4?'off':''}" data-tip="<b>${DIAS[i]}</b><br>${v} commits"><div class="v">${v}</div><div class="bar vfill" data-v="${v/wmax*100}" style="--d:${i}"></div><div class="m">${DIAS[i]}</div></div>`).join('')}</div></div></div>`,['#fbbf24','#22d3ee']);
 
 const t0=typed[0],t1=typed[1];
 S('',`
-<div class="kick rv">10 · tipos de commit</div>
+<div class="kick rv">tipos de commit</div>
 <h2 class="rv" style="--d:1">${t0[1]>t1[1]?'Arreglamos más de lo que':'Construimos más de lo que'} <span class="g">${t0[1]>t1[1]?'construimos':'arreglamos'}</span><small>De ${fmt(C.typedTotal)} commits con formato convencional (feat, fix, chore…).</small></h2>
 <div class="types"><div>${typed.map(([k,v],i)=>`<div class="type rv" style="--d:${i+2}"><div class="pos">${i+1}</div><div class="nm">${k}</div><div class="track"><i class="fill" data-vw="${v/t0[1]*100}" style="--d:${i}"></i></div><div class="ct" data-count="${v}">0</div></div>`).join('')}</div>
 <div class="vs"><div class="card rv" style="--d:3"><div class="n g" data-count="${C.types.fix||0}">0</div><div class="l">commits <b class="mono">fix</b>: bugs corregidos</div></div><div class="card rv" style="--d:4"><div class="n g" data-count="${C.types.feat||0}">0</div><div class="l">commits <b class="mono">feat</b>: funcionalidades nuevas</div></div></div></div>`,['#f472b6','#fbbf24']);
@@ -420,7 +541,7 @@ const aw=[
  perfect?['✅','Cierre perfecto',perfect[0],`${perfect[1].closed} de ${perfect[1].n} tickets cerrados (100%).`]:['🏗️','Dueño de ayudando-v2',v2[0],`${v2[1]} commits en la v2.`]
 ];
 S('',`
-<div class="kick rv">11 · los premios</div>
+<div class="kick rv">los premios</div>
 <h2 class="rv" style="--d:1">Y los premios del año <span class="g">son para…</span></h2>
 <div class="awards">${aw.map(([ic,t,w,d],i)=>`<div class="card award tilt rv" style="--d:${i+2};--pc:${COL[w]}"><div class="ic">${ic}</div><div class="t">${t}</div><div class="w">${w}</div><div class="d">${d}</div></div>`).join('')}</div>`,['#fbbf24','#a78bfa']);
 
@@ -433,7 +554,7 @@ S('s-end',`
 
 /* ---------- mount ---------- */
 const stage=$('#stage'),segs=$('#segs');
-slides.forEach((s,i)=>{const e=document.createElement('section');e.className='slide '+s.cls;e.innerHTML=s.html;stage.appendChild(e);s.el=e;
+slides.forEach((s,i)=>{const e=document.createElement('section');e.className='slide '+s.cls;e.innerHTML=s.html;stage.appendChild(e);s.el=e;const kk=$('.kick',e);if(kk&&i>0)kk.insertAdjacentText('afterbegin',String(i).padStart(2,'0')+' · ');
   const g=document.createElement('div');g.className='seg';g.onclick=()=>go(i);segs.appendChild(g);s.seg=g});
 $$('.rv').forEach(e=>{});
 let cur=-1;
@@ -448,9 +569,10 @@ function enter(i){const el=slides[i].el;
   }));
   if(i===0)typeIntro();
   if(i===6)renderHM(true);
+  slides[i].onEnter&&slides[i].onEnter(el);
   if(i===slides.length-1)burst();
 }
-function leave(i){const el=slides[i].el;
+function leave(i){const el=slides[i].el;slides[i].onLeave&&slides[i].onLeave(el);
   $$('[data-v]',el).forEach(b=>b.style.setProperty('--v','0%'));
   $$('[data-vw]',el).forEach(b=>{b.style.setProperty('--v','0%');if(b.tagName==='I'&&(b.parentElement.classList.contains('stack')||b.parentElement.classList.contains('share')))b.style.width='0'});}
 function go(i){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;const prev=cur;cur=i;
@@ -535,6 +657,7 @@ function renderFilters(){const names=hmMode==='commits'?['Todos','Daniel','Crist
 $$('#tabs button').forEach(b=>b.onclick=()=>{hmMode=b.dataset.m;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));renderFilters();renderHM(true)});
 renderFilters();
 
+wireChips('thChips',w=>{thWho=w;thSel=0;renderThemes()});wireChips('cwChips',w=>{cwWho=w;renderCloud()});wireChips('tcChips',w=>{tcWho=w;renderTech()});
 /* ---------- network background ---------- */
 const cv=$('#bg'),cx=cv.getContext('2d');let W,H,pts=[],netColor='#22d3ee',mouse={x:-999,y:-999};
 function rs(){const r=devicePixelRatio||1;W=cv.width=innerWidth*r;H=cv.height=innerHeight*r;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
