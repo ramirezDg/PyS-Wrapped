@@ -239,7 +239,7 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 .award .ic{font-size:2.4rem;line-height:1;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--pc) 60%,transparent))}
 .award .t{font:600 .72rem var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:.5rem}
 .award .w{font-size:2.1rem;font-weight:700;letter-spacing:-.03em;color:var(--pc)}
-.award .d{font-size:.98rem;color:var(--mut);line-height:1.4}
+.awards{gap:.9rem;margin-top:1.2rem}.award{padding:1.1rem 1.4rem;gap:.3rem}.award .ic{font-size:1.9rem}.award .t{margin-top:.2rem}.award .w{font-size:1.75rem}.award .d{font-size:.98rem;color:var(--mut);line-height:1.4}
 
 /* 12 outro */
 .s-end{align-items:center;text-align:center}
@@ -620,10 +620,14 @@ const aw=[
  ['🔥','Racha más larga',strk[0],`${strk[1].streak} días hábiles seguidos haciendo commits.`],
  perfect?['✅','Cierre perfecto',perfect[0],`${perfect[1].closed} de ${perfect[1].n} tickets cerrados (100%).`]:['🏗️','Dueño de ayudando-v2',v2[0],`${v2[1]} commits en la v2.`]
 ];
-S('',`
+const xt=T.people.Ximena||{n:0},xc=C.people.Ximena||{total:0};
+aw.push(['🛠️','Todoterreno','Ximena',`${xt.n} tickets atendidos y ${xc.total} commits: apoyó en soporte y en código.`],
+ ['🧭','Líder del año','Stefania','Por liderar al equipo y gestionar las promesas de este año.'],
+ ['🏆','Equipo imparable','Equipo',`${T.closed} de ${T.total} tickets cerrados (${fmt(T.closed/T.total*100)}%) y ${T.same} resueltos el mismo día.`]);
+S('dense',`
 <div class="kick rv">los premios</div>
 <h2 class="rv" style="--d:1">Y los premios del año <span class="g">son para…</span></h2>
-<div class="awards">${aw.map(([ic,t,w,d],i)=>`<div class="card award tilt rv" style="--d:${i+2};--pc:${COL[w]}"><div class="ic">${ic}</div><div class="t">${t}</div><div class="w">${w}</div><div class="d">${d}</div></div>`).join('')}</div>`,['#fbbf24','#a78bfa']);
+<div class="awards">${aw.map(([ic,t,w,d],i)=>`<div class="card award tilt rv" style="--d:${i+2};--pc:${COL[w]||'#22d3ee'}"><div class="ic">${ic}</div><div class="t">${t}</div><div class="w">${w}</div><div class="d">${d}</div></div>`).join('')}</div>`,['#fbbf24','#a78bfa']);
 
 
 
