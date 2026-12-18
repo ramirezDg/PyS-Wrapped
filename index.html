@@ -320,9 +320,26 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 .cards5{display:flex;gap:1.2rem;justify-content:center;margin-top:1.2rem}
 .cardp{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.7rem;transition:.3s;--pc:var(--a)}
 .cardp:hover{transform:translateY(-8px) scale(1.03)}
-.cardp .cv canvas{height:min(48vh,31rem);aspect-ratio:9/16;border-radius:1rem;border:1px solid var(--line);box-shadow:0 10px 50px color-mix(in srgb,var(--pc) 28%,transparent);display:block}
-.cardp .cv{min-height:min(48vh,31rem);aspect-ratio:9/16}
+.cardp .cv canvas{height:min(44vh,27rem);aspect-ratio:9/16;border-radius:1rem;border:1px solid var(--line);box-shadow:0 10px 50px color-mix(in srgb,var(--pc) 28%,transparent);display:block}
+.cardp .cv{min-height:min(44vh,27rem);aspect-ratio:9/16}
 .cardp span{font:600 .78rem var(--mono);letter-spacing:.14em;color:var(--pc);text-transform:uppercase}
+
+/* leader */
+.lead{display:grid;grid-template-columns:24rem 1fr;gap:4rem;align-items:center;margin-top:1.2rem}
+.orb{position:relative;width:24rem;height:24rem;--pc:#34d399}
+.orb .core{position:absolute;inset:7rem;border-radius:50%;background:var(--pc);display:grid;place-items:center;font:700 4.6rem var(--sans);color:#06080f;box-shadow:0 0 0 .7rem color-mix(in srgb,var(--pc) 22%,transparent),0 0 90px color-mix(in srgb,var(--pc) 65%,transparent);animation:leadpulse 3.2s ease-in-out infinite}
+.orb .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.22);animation:leadspin 26s linear infinite}
+.orb .ring.r2{inset:2.2rem;animation-duration:38s;animation-direction:reverse;border-color:rgba(255,255,255,.12)}
+.orb .sat{position:absolute;left:50%;top:50%;width:1.5rem;height:1.5rem;margin:-.75rem;border-radius:50%;background:var(--sc);box-shadow:0 0 18px var(--sc);transform:rotate(var(--r)) translateY(-12rem);cursor:default}
+.orb .r2 .sat{transform:rotate(var(--r)) translateY(-9.8rem);width:1rem;height:1rem;margin:-.5rem}
+@keyframes leadspin{to{transform:rotate(360deg)}}
+@keyframes leadpulse{50%{transform:scale(1.06)}}
+.lead .role{font:600 .85rem var(--mono);letter-spacing:.3em;color:var(--pc);text-transform:uppercase;margin-bottom:.8rem}
+.lead h2{font-size:6rem}
+.lead .msg{font-size:1.45rem;line-height:1.5;color:var(--mut);max-width:40rem;margin:1.2rem 0 1.8rem}.lead .msg b{color:var(--ink);font-weight:600}
+.lead .tiles{grid-template-columns:repeat(4,1fr);margin-top:0;gap:.9rem}
+.lead .tile{padding:1.2rem 1.3rem}.lead .tile .n{font-size:3rem}
+@media (max-width:900px){.lead{grid-template-columns:1fr}.orb{width:16rem;height:16rem}.orb .sat{transform:rotate(var(--r)) translateY(-8rem)}.lead h2{font-size:3.6rem}.lead .tiles{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.qopts{grid-template-columns:1fr}.qq{font-size:2rem}.cards5{flex-wrap:wrap}.p3,.theme-grid,.tech-grid{grid-template-columns:1fr}.th{grid-template-columns:1.5rem 8rem 1fr 2.5rem}.pname{font-size:3rem}.phead{flex-wrap:wrap}}
 @media (max-width:900px){
   html{font-size:13px}
@@ -430,7 +447,7 @@ const maxT=tPeople[0][1].n;
 S('',`
 <div class="kick rv">el equipo en tickets</div>
 <h2 class="rv" style="--d:1">Quién cargó <span class="g">con el soporte</span></h2>
-<div class="team">${tPeople.map(([n,p],i)=>`<div class="card person tilt rv" style="--d:${i+2};--pc:${COL[n]}"><div class="av">${n[0]}</div><div class="pn">${n}</div><div class="big" data-count="${p.n}">0</div><div class="u">tickets asignados</div><div class="track"><i class="fill" data-vw="${p.n/maxT*100}" style="--d:${i}"></i></div>
+<div class="team">${tPeople.map(([n,p],i)=>n==='Stefania'?`<div class="card person tilt rv" style="--d:${i+2};--pc:${COL[n]}"><div class="av">${n[0]}</div><div class="pn">${n}</div><div class="big" style="font-size:2.3rem;line-height:1.1">Líder de desarrollo</div><div class="u">dirige y gestiona al equipo</div><div class="track"><i style="width:100%"></i></div><dl><dt>Su aporte</dt><dd>va más allá de los tickets</dd></dl></div>`:`<div class="card person tilt rv" style="--d:${i+2};--pc:${COL[n]}"><div class="av">${n[0]}</div><div class="pn">${n}</div><div class="big" data-count="${p.n}">0</div><div class="u">tickets asignados</div><div class="track"><i class="fill" data-vw="${p.n/maxT*100}" style="--d:${i}"></i></div>
 <dl><dt>Cerrados</dt><dd>${p.n?fmt(p.closed/p.n*100):0}%</dd><dt>Mediana</dt><dd>${p.median!=null?p.median+' días':'—'}</dd><dt>Mismo día</dt><dd>${p.same}</dd><dt>Más en</dt><dd>${Object.keys(p.cats)[0]||'—'}</dd></dl></div>`).join('')}</div>
 <div class="foot rv" style="--d:8">Un ticket con varios técnicos cuenta para cada uno. «Mediana» = tiempo entre apertura y solución.</div>`,['#fbbf24','#f472b6']);
 
@@ -603,10 +620,29 @@ S('',`
 <div class="awards">${aw.map(([ic,t,w,d],i)=>`<div class="card award tilt rv" style="--d:${i+2};--pc:${COL[w]}"><div class="ic">${ic}</div><div class="t">${t}</div><div class="w">${w}</div><div class="d">${d}</div></div>`).join('')}</div>`,['#fbbf24','#a78bfa']);
 
 
+
+/* ---------- leader ---------- */
+S('dense',`
+<div class="kick rv">el motor del equipo</div>
+<div class="lead" style="--pc:${COL.Stefania}">
+ <div class="orb rv" style="--d:1"><div class="ring">${cPeople.map(([n],i)=>`<i class="sat" style="--sc:${COL[n]};--r:${i*90+20}deg" data-tip="<b>${n}</b>"></i>`).join('')}</div><div class="ring r2"><i class="sat" style="--sc:${COL.Stefania};--r:60deg"></i><i class="sat" style="--sc:#fff;--r:200deg"></i></div><div class="core">S</div></div>
+ <div>
+  <div class="role rv" style="--d:1">Líder de desarrollo</div>
+  <h2 class="rv" style="--d:2">Gracias, <span class="g">Stefania</span></h2>
+  <p class="msg rv" style="--d:3">Gracias a su liderazgo logramos <b>gestionar y cumplir muchas de las promesas de este año</b>. Cada ticket, cada commit y cada entrega del equipo salió adelante con su dirección.</p>
+  <div class="tiles">
+   <div class="card tile rv" style="--d:4"><div class="t">Tickets atendidos</div><div class="n g" data-count="${T.total}">0</div></div>
+   <div class="card tile rv" style="--d:5"><div class="t">Cerrados</div><div class="n g" data-count="${Math.round(T.closed/T.total*100)}">0</div><div class="l">por ciento</div></div>
+   <div class="card tile rv" style="--d:6"><div class="t">Commits únicos</div><div class="n g" data-count="${C.total}">0</div></div>
+   <div class="card tile rv" style="--d:7"><div class="t">Repositorios</div><div class="n g" data-count="${reposN}">0</div></div>
+  </div>
+ </div>
+</div>`,['#34d399','#22d3ee']);
+
 /* ---------- shareable cards ---------- */
 const cardCache={};
 function drawCard(k){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  const team=k==='Equipo',col=team?'#22d3ee':COL[k],p=team?C.all:C.people[k],tk=team?null:(T.people[k]||{n:0});
+  const lead=k==='Stefania',team=k==='Equipo'||lead,col=k==='Equipo'?'#22d3ee':COL[k],p=team?C.all:C.people[k],tk=team?null:(T.people[k]||{n:0});
   const SA="'Space Grotesk','Segoe UI',system-ui,sans-serif",MO="'JetBrains Mono',Consolas,monospace";
   const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#070b16');g.addColorStop(1,'#0e1530');x.fillStyle=g;x.fillRect(0,0,W,H);
   const glow=(cx,cy,r,cc,a)=>{const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,cc+a);rg.addColorStop(1,cc+'00');x.fillStyle=rg;x.fillRect(0,0,W,H)};
@@ -615,12 +651,12 @@ function drawCard(k){const W=1080,H=1920,c=document.createElement('canvas');c.wi
   const rr=(xx,yy,w,h,r,fill,stroke)=>{x.beginPath();x.roundRect(xx,yy,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(stroke){x.strokeStyle=stroke;x.lineWidth=2;x.stroke()}};
   TX('PYS WRAPPED · 2026',72,120,`600 34px ${MO}`,'#8da0c4','left',8);
   x.beginPath();x.arc(150,300,78,0,7);x.fillStyle=col;x.shadowColor=col;x.shadowBlur=40;x.fill();x.shadowBlur=0;
-  TX(team?'P':k[0],150,336,`700 96px ${SA}`,'#06080f','center');
-  TX(team?'Equipo':k,270,318,`700 ${team?120:120}px ${SA}`,col);
-  TX(team?'equipo de desarrollo':'@'+GH[k],274,372,`500 36px ${MO}`,'#8da0c4');
+  TX(k==='Equipo'?'P':k[0],150,336,`700 96px ${SA}`,'#06080f','center');
+  TX(k,270,318,`700 ${team?120:120}px ${SA}`,col);
+  TX(lead?'líder de desarrollo':team?'equipo de desarrollo':'@'+GH[k],274,372,`500 36px ${MO}`,'#8da0c4');
   const total=team?C.total:p.total;
   TX(fmt(total),72,700,`700 270px ${SA}`,'#ffffff','left',-10);
-  TX('COMMITS ÚNICOS EN 2026',76,770,`500 34px ${MO}`,'#8da0c4','left',5);
+  TX(lead?'COMMITS DEL EQUIPO QUE LIDERA':'COMMITS ÚNICOS EN 2026',76,770,`500 34px ${MO}`,'#8da0c4','left',5);
   const days=team?dataFor('commits','Todos'):p.days,lv=levels(days),first=new Date(2025,11,28);
   for(let cc=0;cc<53;cc++)for(let r=0;r<7;r++){const d=new Date(first);d.setDate(first.getDate()+cc*7+r);if(d.getFullYear()!==2026)continue;
     const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,l=lv(days[key]||0);
@@ -635,14 +671,14 @@ function drawCard(k){const W=1080,H=1920,c=document.createElement('canvas');c.wi
   const lg=Object.entries(p.langs).slice(0,3),lm=lg[0][1];
   lg.forEach(([l,v],i)=>{const yy=1596+i*54;TX(l,72,yy,`600 32px ${SA}`,'#fff');rr(380,yy-24,520,22,11,'rgba(255,255,255,.08)');rr(380,yy-24,Math.max(22,520*v/lm),22,11,col);TX(fmt(v),1008,yy,`500 28px ${MO}`,'#8da0c4','right')});
   const th=topTh(p)[0];
-  TX('LO QUE MÁS HIZO',72,1790,`600 28px ${MO}`,col,'left',6);
+  TX(lead?'LO QUE MÁS HIZO SU EQUIPO':'LO QUE MÁS HIZO',72,1790,`600 28px ${MO}`,col,'left',6);
   if(th)TX(`${th[0]} · ${th[1]} commits`,72,1850,`700 46px ${SA}`,'#fff');
   TX('PROYECTOS Y SOLUCIONES TI',72,1896,`500 22px ${MO}`,'#5d6e91','left',4);
   return c}
 S('dense',`
 <div class="kick rv">llévatelo</div>
 <h2 class="rv" style="--d:1">Tu <span class="g">tarjeta Wrapped</span><small>Haz clic en una tarjeta para descargarla como imagen y compartirla en el chat del equipo.</small></h2>
-<div class="cards5 rv" style="--d:2">${['Equipo',...cPeople.map(([n])=>n)].map(k=>`<button class="cardp" data-k="${k}" style="--pc:${k==='Equipo'?'#22d3ee':COL[k]}"><div class="cv"></div><span>⬇ ${k}</span></button>`).join('')}</div>`,['#22d3ee','#f472b6'],
+<div class="cards5 rv" style="--d:2">${['Equipo','Stefania',...cPeople.map(([n])=>n)].map(k=>`<button class="cardp" data-k="${k}" style="--pc:${k==='Equipo'?'#22d3ee':COL[k]}"><div class="cv"></div><span>⬇ ${k}</span></button>`).join('')}</div>`,['#22d3ee','#f472b6'],
  {onEnter:el=>$$('.cardp',el).forEach(b=>{const k=b.dataset.k;if(!cardCache[k]){cardCache[k]=drawCard(k);$('.cv',b).appendChild(cardCache[k])}})});
 document.addEventListener('click',e=>{const b=e.target.closest('.cardp');if(!b)return;const k=b.dataset.k,cv=cardCache[k];if(!cv)return;
   cv.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`pys-wrapped-2026-${k.toLowerCase()}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)});SND.good()});
