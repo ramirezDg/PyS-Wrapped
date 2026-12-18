@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyS Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<color>';inherits:true;initial-value:#22d3ee}
+@property --b{syntax:'<color>';inherits:true;initial-value:#a78bfa}
+:root{
+  --bg:#060912;--ink:#eaf2ff;--mut:#8da0c0;--line:rgba(255,255,255,.09);
+  --glass:rgba(255,255,255,.045);
+  --daniel:#22d3ee;--cristian:#a78bfa;--mafe:#f472b6;--ximena:#fbbf24;--stefania:#34d399;
+  --sans:'Space Grotesk',system-ui,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  transition:--a 1.4s ease,--b 1.4s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(10px,min(1.05vw,1.9vh),22px)}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;z-index:0}
+.blob{position:fixed;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.28;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,var(--a),transparent 62%);animation:drift 26s ease-in-out infinite alternate}
+.blob.b2{background:radial-gradient(circle,var(--b),transparent 62%);right:-25vmax;bottom:-30vmax;animation-duration:32s}
+.blob.b1{left:-25vmax;top:-30vmax}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* chrome */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;padding:1.4rem 3rem 0;display:flex;flex-direction:column;gap:.9rem}
+.segs{display:flex;gap:.35rem}
+.seg{flex:1;height:.28rem;border-radius:9px;background:rgba(255,255,255,.14);cursor:pointer;overflow:hidden;position:relative}
+.seg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--a),var(--b));transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.seg.done::after{transform:scaleX(1)}
+.seg:hover{height:.45rem;margin-top:-.08rem}
+.brand{display:flex;justify-content:space-between;font:600 .75rem var(--mono);letter-spacing:.22em;color:var(--mut);text-transform:uppercase}
+.brand b{color:var(--ink)}
+.brand .dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#39d353;box-shadow:0 0 12px #39d353;margin-right:.6rem;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.nav{position:fixed;bottom:1.6rem;right:3rem;z-index:20;display:flex;gap:.6rem;align-items:center;font:.75rem var(--mono);color:var(--mut)}
+.nav button{all:unset;cursor:pointer;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);transition:.25s;font-size:1rem;color:var(--ink)}
+.nav button:hover{background:rgba(255,255,255,.14);transform:scale(1.1)}
+.nav button.on{background:linear-gradient(135deg,var(--a),var(--b));color:#04060c}
+.hint{position:fixed;bottom:1.9rem;left:3rem;z-index:20;font:.72rem var(--mono);color:var(--mut);letter-spacing:.1em}
+.hint kbd{border:1px solid var(--line);border-radius:5px;padding:.1rem .45rem;margin:0 .15rem;background:var(--glass)}
+
+/* slides */
+#stage{position:fixed;inset:0;z-index:5}
+.slide{position:absolute;inset:0;padding:7rem 7vw 5rem;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateX(3vw) scale(.985);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide.past{transform:translateX(-3vw) scale(.985)}
+.rv{opacity:0;transform:translateY(2rem);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 110ms + 150ms)}
+.active .rv{opacity:1;transform:none}
+.kick{font:600 .8rem var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--a);display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.kick::after{content:"";height:1px;width:5rem;background:linear-gradient(90deg,var(--a),transparent)}
+h2{font-size:4.6rem;line-height:.98;font-weight:700;letter-spacing:-.035em;max-width:62rem}
+h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:var(--mut);margin-top:1.2rem;line-height:1.4;max-width:40rem}
+.g{background:linear-gradient(100deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:var(--mono)}
+.mut{color:var(--mut)}
+.card{position:relative;border:1px solid var(--line);background:var(--glass);border-radius:1.2rem;backdrop-filter:blur(10px);overflow:hidden;
+  transition:transform .25s ease,border-color .3s;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(18rem circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.12),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:rgba(255,255,255,.28)}
+.card:hover::before{opacity:1}
+.fill{width:var(--v,0%);transition:width 1.4s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 90ms + 500ms)}
+.vfill{height:var(--v,0%);transition:height 1.3s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 60ms + 400ms)}
+
+/* 0 intro */
+.s-intro{align-items:flex-start}
+.term{font:.95rem var(--mono);color:var(--mut);margin-bottom:2rem;min-height:1.4rem}
+.term b{color:#39d353}
+.cursor{display:inline-block;width:.6rem;height:1.1rem;background:var(--a);vertical-align:-.2rem;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mega{font-size:15rem;line-height:.8;font-weight:700;letter-spacing:-.06em;position:relative;display:inline-block}
+.mega.o{-webkit-text-stroke:2px var(--ink);color:transparent;font-size:10.5rem;letter-spacing:-.04em;margin-top:.6rem}
+.mega .g{filter:drop-shadow(0 0 40px color-mix(in srgb,var(--a) 50%,transparent))}
+.year{font:600 2.2rem var(--mono);letter-spacing:.4em;margin-top:2rem;color:var(--mut)}
+.sub{font-size:1.4rem;color:var(--mut);max-width:34rem;margin-top:1.6rem;line-height:1.45}
+.go{margin-top:2.6rem;font:.85rem var(--mono);letter-spacing:.2em;color:var(--ink);display:inline-flex;gap:.8rem;align-items:center;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(.6rem)}}
+
+/* 1 numbers */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:3rem}
+.tile{padding:2rem 1.8rem 1.8rem}
+.tile .n{font-size:5.6rem;font-weight:700;letter-spacing:-.05em;line-height:1}
+.tile .l{margin-top:.9rem;font-size:1.05rem;color:var(--mut)}
+.tile .t{font:.7rem var(--mono);letter-spacing:.2em;color:var(--a);margin-bottom:1.4rem;text-transform:uppercase}
+.ratio{margin-top:2rem;font:1rem var(--mono);color:var(--mut)}
+.ratio b{color:var(--ink)}
+
+/* 2 months */
+.chart{display:flex;align-items:flex-end;gap:1.1rem;height:21rem;margin-top:2.6rem;padding-top:1.5rem}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:.6rem;position:relative}
+.col .bar{width:100%;border-radius:.7rem .7rem .25rem .25rem;background:linear-gradient(180deg,var(--a),color-mix(in srgb,var(--b) 70%,transparent));min-height:2px;position:relative;opacity:.78;transition-property:height,opacity,filter}
+.col:hover .bar,.col.peak .bar{opacity:1;filter:drop-shadow(0 0 18px var(--a))}
+.col .v{font:600 1.05rem var(--mono)}
+.col .m{font:.78rem var(--mono);color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.col.peak .v{color:var(--a)}
+.col.peak::before{content:"PICO";position:absolute;top:-1.6rem;font:600 .62rem var(--mono);letter-spacing:.2em;color:var(--a)}
+
+/* 3 products */
+.rank{display:flex;flex-direction:column;gap:.9rem;margin-top:2.4rem;max-width:62rem}
+.row{display:grid;grid-template-columns:3.4rem 11rem 1fr 5rem;align-items:center;gap:1.2rem}
+.row .pos{font:700 2.6rem var(--sans);color:rgba(255,255,255,.22);letter-spacing:-.04em}
+.row:first-child .pos{color:var(--a)}
+.row .nm{font-size:1.5rem;font-weight:500}
+.row .track{height:1.15rem;border-radius:2rem;background:rgba(255,255,255,.07);overflow:hidden}
+.row .fillbar{height:100%;border-radius:2rem;background:linear-gradient(90deg,var(--a),var(--b))}
+.row .ct{font:600 1.3rem var(--mono);text-align:right}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem}
+.chip{font:.8rem var(--mono);padding:.45rem .9rem;border-radius:2rem;border:1px solid var(--line);background:var(--glass);color:var(--mut)}
+.chip b{color:var(--ink);margin-left:.3rem}
+
+/* 4 resolution */
+.res{display:grid;grid-template-columns:22rem 1fr;gap:4rem;align-items:center;margin-top:2.2rem}
+.donut{position:relative;width:22rem;height:22rem}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:14;stroke-linecap:round}
+.donut .bgc{stroke:rgba(255,255,255,.08)}
+.donut .fg{stroke:url(#gr);stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1) .5s;filter:drop-shadow(0 0 14px var(--a))}
+.active .donut .fg{stroke-dashoffset:var(--off)}
+.donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .mid b{font-size:5.4rem;letter-spacing:-.05em;line-height:1}
+.donut .mid span{font:.75rem var(--mono);letter-spacing:.2em;color:var(--mut);margin-top:.5rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.fact{padding:1.4rem 1.5rem}
+.fact .n{font-size:3rem;font-weight:700;letter-spacing:-.04em}
+.fact .l{color:var(--mut);font-size:.95rem;margin-top:.3rem;line-height:1.35}
+
+/* 5 team */
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;margin-top:2.4rem}
+.person{padding:1.6rem 1.4rem;--pc:var(--a)}
+.person .av{width:4rem;height:4rem;border-radius:50%;display:grid;place-items:center;font:700 1.7rem var(--sans);color:#06080f;background:var(--pc);box-shadow:0 0 0 .35rem color-mix(in srgb,var(--pc) 22%,transparent),0 0 30px color-mix(in srgb,var(--pc) 45%,transparent)}
+.person .pn{font-size:1.4rem;font-weight:600;margin-top:1.2rem}
+.person .big{font-size:4.2rem;font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:.8rem;color:var(--pc)}
+.person .u{font:.7rem var(--mono);letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.person .track{height:.45rem;border-radius:1rem;background:rgba(255,255,255,.08);margin:1.2rem 0}
+.person .track i{display:block;height:100%;border-radius:1rem;background:var(--pc)}
+.person dl{display:grid;grid-template-columns:auto auto;gap:.5rem 1rem;font-size:.9rem}
+.person dt{color:var(--mut)}
+.person dd{text-align:right;font-family:var(--mono);font-size:.85rem}
+.foot{margin-top:1.6rem;font:.78rem var(--mono);color:var(--mut)}
+
+/* 6 heatmap */
+.hm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.tabs{display:flex;gap:.4rem;padding:.35rem;border-radius:3rem;border:1px solid var(--line);background:var(--glass)}
+.tabs button,.filters button{all:unset;cursor:pointer;font:600 .8rem var(--mono);letter-spacing:.1em;padding:.6rem 1.2rem;border-radius:3rem;color:var(--mut);transition:.25s}
+.tabs button.on{background:linear-gradient(120deg,var(--a),var(--b));color:#04060c}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.6rem 0 1.4rem}
+.filters button{border:1px solid var(--line);background:var(--glass);padding:.5rem 1.05rem;display:flex;align-items:center;gap:.55rem}
+.filters button i{width:.6rem;height:.6rem;border-radius:50%;background:var(--pc,#fff)}
+.filters button:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+.filters button.on{color:#06080f;background:var(--pc,#fff);border-color:transparent}
+.filters button.on i{background:#06080f}
+.hmwrap{padding:1.6rem 1.8rem 1.3rem;overflow-x:auto}
+.hm{display:grid;grid-template-columns:2.2rem 1fr;min-width:46rem}
+.months{grid-column:2;display:grid;grid-template-columns:repeat(53,1fr);gap:3px;margin-bottom:.5rem;font:.7rem var(--mono);color:var(--mut)}
+.months span{white-space:nowrap}
+.dows{display:grid;grid-template-rows:repeat(7,1fr);gap:3px;font:.65rem var(--mono);color:var(--mut)}
+.dows span{display:flex;align-items:center}
+.cells{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:repeat(53,1fr);gap:3px}
+.cell{aspect-ratio:1;border-radius:3px;background:#151b2b;opacity:0;transform:scale(.3);cursor:default;transition:transform .15s,outline-color .15s;outline:2px solid transparent}
+.cell.em{visibility:hidden}
+.cell.show{opacity:1;transform:none;transition:opacity .4s calc(var(--i) * 9ms),transform .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i) * 9ms)}
+.cell:hover{outline-color:#fff;transform:scale(1.35)!important;z-index:2;position:relative}
+.cm .l1{background:#0e4429}.cm .l2{background:#006d32}.cm .l3{background:#26a641}.cm .l4{background:#39d353;box-shadow:0 0 10px rgba(57,211,83,.55)}
+.ct .l1{background:#0b3a4a}.ct .l2{background:#0e6a86}.ct .l3{background:#1ba8cc}.ct .l4{background:#5ee7ff;box-shadow:0 0 10px rgba(94,231,255,.55)}
+.legend{display:flex;justify-content:flex-end;align-items:center;gap:.4rem;margin-top:1rem;font:.72rem var(--mono);color:var(--mut)}
+.legend i{width:.95rem;height:.95rem;border-radius:3px;display:block}
+.hstats{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:1.3rem}
+.hstat{padding:1rem 1.3rem}
+.hstat .n{font-size:2.3rem;font-weight:700;letter-spacing:-.04em}
+.hstat .l{font:.7rem var(--mono);color:var(--mut);letter-spacing:.12em;text-transform:uppercase;margin-top:.2rem}
+.tip{position:fixed;z-index:50;pointer-events:none;padding:.6rem .9rem;border-radius:.7rem;background:rgba(10,14,26,.94);border:1px solid rgba(255,255,255,.18);font:.78rem var(--mono);line-height:1.5;opacity:0;transition:opacity .12s;white-space:nowrap;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.tip b{color:var(--a)}
+
+/* 7 repos */
+.repos{display:flex;flex-direction:column;gap:.85rem;margin-top:2.2rem;max-width:68rem}
+.repo{display:grid;grid-template-columns:3rem 15rem 1fr 4.6rem;align-items:center;gap:1.1rem}
+.repo .pos{font:700 1.8rem var(--sans);color:rgba(255,255,255,.22)}
+.repo:first-child .pos{color:var(--a)}
+.repo .nm{font-size:1.25rem;font-weight:500}
+.repo .br{font:.68rem var(--mono);color:var(--mut);display:block;margin-top:.1rem}
+.repo .stack{display:flex;height:1.2rem;border-radius:2rem;overflow:hidden;background:rgba(255,255,255,.06)}
+.repo .stack i{display:block;height:100%;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0) * 90ms + 500ms)}
+.repo .ct{font:600 1.15rem var(--mono);text-align:right}
+.lg{display:flex;gap:1.4rem;margin-top:1.6rem;font:.78rem var(--mono);color:var(--mut)}
+.lg span{display:flex;align-items:center;gap:.5rem}
+.lg i{width:.7rem;height:.7rem;border-radius:50%}
+
+/* 8 authors */
+.authors{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2rem}
+.auth{padding:1.7rem 1.5rem;--pc:var(--a)}
+.auth .pos{font:600 .75rem var(--mono);letter-spacing:.2em;color:var(--mut)}
+.auth .nm{font-size:1.7rem;font-weight:600;margin:.5rem 0 0;color:var(--pc)}
+.auth .gh{font:.75rem var(--mono);color:var(--mut)}
+.auth .big{font-size:4.8rem;font-weight:700;letter-spacing:-.05em;line-height:1;margin:1.1rem 0 .2rem}
+.auth .pct{font:.8rem var(--mono);color:var(--mut)}
+.auth ul{list-style:none;margin-top:1.3rem;display:flex;flex-direction:column;gap:.65rem;font-size:.9rem}
+.auth li{display:flex;justify-content:space-between;gap:.5rem;border-top:1px solid var(--line);padding-top:.65rem}
+.auth li span{color:var(--mut)}
+.auth li b{font:500 .85rem var(--mono);text-align:right}
+.share{display:flex;height:.9rem;border-radius:2rem;overflow:hidden;margin-top:1.6rem;max-width:68rem}
+.share i{display:block;height:100%;width:0;transition:width 1.5s cubic-bezier(.2,.8,.2,1) .6s}
+
+/* 9 rhythm */
+.rhy{display:grid;grid-template-columns:2fr 1fr;gap:1.4rem;margin-top:2rem}
+.panel{padding:1.5rem 1.6rem 1.3rem}
+.panel h3{font:600 .75rem var(--mono);letter-spacing:.2em;color:var(--mut);text-transform:uppercase;margin-bottom:1rem}
+.mini{display:flex;align-items:flex-end;gap:.3rem;height:13rem}
+.mini .col{gap:.4rem}
+.mini .col .bar{border-radius:.35rem .35rem .1rem .1rem}
+.mini .col .m{font-size:.62rem;letter-spacing:.02em}
+.mini .col .v{font-size:.7rem;opacity:0;transition:opacity .2s}
+.mini .col:hover .v{opacity:1}
+.mini .col.off .bar{background:rgba(255,255,255,.14);filter:none}
+
+/* 10 types */
+.types{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;margin-top:2.2rem;align-items:start}
+.type{display:grid;grid-template-columns:3rem 7rem 1fr 4rem;gap:1rem;align-items:center;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.type .pos{font:700 1.6rem var(--sans);color:rgba(255,255,255,.22)}
+.type:first-child .pos{color:var(--a)}
+.type .nm{font:600 1.1rem var(--mono)}
+.type .track{height:.8rem;border-radius:1rem;background:rgba(255,255,255,.07);overflow:hidden}
+.type .track i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));border-radius:1rem}
+.type .ct{font:600 1.05rem var(--mono);text-align:right}
+.vs{display:flex;flex-direction:column;gap:1.2rem}
+.vs .card{padding:1.6rem 1.8rem}
+.vs .n{font-size:4rem;font-weight:700;letter-spacing:-.05em}
+.vs .l{font-size:1rem;color:var(--mut);line-height:1.4;margin-top:.3rem}
+
+/* 11 awards */
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.2rem}
+.award{padding:1.6rem 1.7rem;display:flex;flex-direction:column;gap:.5rem;--pc:var(--a)}
+.award .ic{font-size:2.4rem;line-height:1;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--pc) 60%,transparent))}
+.award .t{font:600 .72rem var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:.5rem}
+.award .w{font-size:2.1rem;font-weight:700;letter-spacing:-.03em;color:var(--pc)}
+.award .d{font-size:.98rem;color:var(--mut);line-height:1.4}
+
+/* 12 outro */
+.s-end{align-items:center;text-align:center}
+.s-end h2{max-width:none;font-size:7.2rem}
+.names{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:2.4rem}
+.names span{font:600 1.05rem var(--mono);padding:.65rem 1.3rem;border-radius:3rem;border:1px solid color-mix(in srgb,var(--pc) 55%,transparent);color:var(--pc);background:color-mix(in srgb,var(--pc) 10%,transparent)}
+.replay{all:unset;cursor:pointer;margin-top:2.6rem;font:600 .85rem var(--mono);letter-spacing:.2em;padding:.9rem 1.8rem;border-radius:3rem;background:linear-gradient(120deg,var(--a),var(--b));color:#04060c;transition:.25s}
+.replay:hover{transform:scale(1.07);box-shadow:0 0 40px color-mix(in srgb,var(--a) 50%,transparent)}
+#confetti{position:fixed;inset:0;z-index:30;pointer-events:none}
+
+@media (max-width:900px){
+  html{font-size:13px}
+  .slide{padding:6rem 1.4rem 5rem;overflow-y:auto;justify-content:flex-start}
+  h2{font-size:3rem}.mega{font-size:9rem}.mega.o{font-size:6rem}
+  .tiles,.team,.authors,.awards,.hstats{grid-template-columns:1fr 1fr}
+  .res,.rhy,.types{grid-template-columns:1fr}
+  .row{grid-template-columns:2rem 7rem 1fr 3rem}.repo{grid-template-columns:2rem 9rem 1fr 3.5rem}
+  .hint{display:none}.top{padding:1rem 1rem 0}.nav{right:1rem}
+  .s-end h2{font-size:3.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="blob b1"></div><div class="blob b2"></div><div class="vignette"></div><div class="grain"></div>
+<div class="top"><div class="segs" id="segs"></div><div class="brand"><span><span class="dot"></span><b>PyS</b> · Proyectos y Soluciones TI</span><span id="cnt">01 / 13</span></div></div>
+<div id="stage"></div>
+<div class="hint"><kbd>←</kbd><kbd>→</kbd> navegar · <kbd>F</kbd> pantalla completa · <kbd>A</kbd> auto</div>
+<div class="nav"><button id="auto" title="Auto-avance (A)">▶</button><button id="fs" title="Pantalla completa (F)">⛶</button><button id="prev">←</button><button id="next">→</button></div>
+<div class="tip" id="tip"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+const D={"year": 2026, "tickets": {"total": 237, "closed": 226, "months": [0, 6, 31, 27, 33, 23, 21, 17, 18, 33, 16, 12], "cats": {"Ayudando": 127, "SAI": 69, "SICOF": 12, "Sin categoría": 11, "Tu-Informe": 10, "iJurídica": 5, "GeoMedida": 3}, "subs": {"Caracterización": 20, "Fiscalización": 19, "Emergencias": 4}, "kind": {"OTRO": 132, "REQ": 70, "INC": 35}, "prio": {"Baja": 3, "Mediana": 214, "Alta": 18, "Muy urgente": 2}, "estado": {"Cerrado": 226, "En espera": 4, "En curso (asignada)": 5, "Resueltas": 2}, "median": 6.1, "mean": 23.9, "same": 64, "week": 115, "busiest": ["2026-03-11", 14], "people": {"Daniel": {"n": 94, "closed": 88, "median": 6.0, "same": 22, "cats": {"SAI": 39, "Ayudando": 37, "SICOF": 10}, "solo": 38, "urgent": 9, "days": {"2026-02-23": 1, "2026-03-11": 5, "2026-03-18": 1, "2026-03-19": 2, "2026-04-08": 1, "2026-04-14": 1, "2026-04-22": 2, "2026-04-27": 1, "2026-05-05": 1, "2026-05-07": 1, "2026-05-11": 1, "2026-05-19": 1, "2026-05-21": 1, "2026-05-25": 1, "2026-06-01": 1, "2026-06-04": 1, "2026-06-05": 1, "2026-06-17": 1, "2026-06-25": 1, "2026-06-30": 1, "2026-07-10": 1, "2026-07-15": 1, "2026-07-17": 2, "2026-07-27": 1, "2026-07-28": 2, "2026-07-31": 2, "2026-08-03": 3, "2026-08-07": 1, "2026-08-20": 2, "2026-08-14": 2, "2026-08-15": 1, "2026-08-31": 4, "2026-08-27": 1, "2026-09-17": 1, "2026-09-18": 3, "2026-09-23": 2, "2026-09-25": 2, "2026-09-26": 1, "2026-10-01": 1, "2026-10-02": 2, "2026-10-06": 1, "2026-10-15": 1, "2026-10-19": 5, "2026-10-22": 3, "2026-10-26": 5, "2026-10-27": 2, "2026-10-28": 1, "2026-11-12": 1, "2026-11-19": 2, "2026-11-20": 4, "2026-11-24": 1, "2026-11-25": 1, "2026-11-27": 2, "2026-12-02": 1, "2026-12-04": 1, "2026-12-16": 2}}, "Cristian": {"n": 113, "closed": 108, "median": 2.0, "same": 39, "cats": {"Ayudando": 66, "SAI": 33, "Sin categoría": 7}, "solo": 58, "urgent": 9, "days": {"2026-02-09": 1, "2026-02-19": 1, "2026-03-11": 4, "2026-03-18": 4, "2026-03-19": 1, "2026-03-24": 1, "2026-03-25": 2, "2026-03-26": 1, "2026-04-08": 2, "2026-04-14": 1, "2026-04-15": 1, "2026-04-20": 2, "2026-04-28": 1, "2026-04-30": 1, "2026-05-05": 5, "2026-05-07": 1, "2026-05-12": 2, "2026-05-11": 1, "2026-05-19": 2, "2026-05-20": 3, "2026-05-25": 1, "2026-05-26": 1, "2026-06-01": 1, "2026-06-04": 1, "2026-06-05": 1, "2026-06-18": 1, "2026-06-19": 1, "2026-06-23": 2, "2026-06-25": 2, "2026-07-02": 1, "2026-07-03": 1, "2026-07-13": 1, "2026-07-15": 1, "2026-07-17": 3, "2026-07-23": 1, "2026-07-28": 3, "2026-07-31": 4, "2026-08-03": 2, "2026-08-07": 1, "2026-08-20": 2, "2026-08-14": 2, "2026-08-15": 1, "2026-08-31": 4, "2026-08-27": 1, "2026-09-16": 1, "2026-09-17": 1, "2026-09-18": 3, "2026-09-21": 1, "2026-09-25": 1, "2026-09-26": 1, "2026-09-28": 2, "2026-10-02": 4, "2026-10-05": 1, "2026-10-03": 1, "2026-10-06": 1, "2026-10-08": 1, "2026-10-15": 1, "2026-10-16": 1, "2026-10-21": 1, "2026-10-22": 1, "2026-10-29": 1, "2026-11-03": 1, "2026-11-04": 1, "2026-11-12": 1, "2026-11-19": 1, "2026-11-20": 2, "2026-11-27": 1, "2026-12-02": 2, "2026-12-04": 2, "2026-12-11": 1, "2026-12-16": 2}}, "Mafe": {"n": 34, "closed": 34, "median": 31.1, "same": 2, "cats": {"Ayudando": 11, "Tu-Informe": 10, "SAI": 4}, "solo": 11, "urgent": 7, "days": {"2026-03-11": 2, "2026-03-18": 2, "2026-03-16": 1, "2026-04-07": 1, "2026-04-08": 2, "2026-04-14": 1, "2026-04-28": 2, "2026-05-11": 1, "2026-06-05": 1, "2026-06-18": 1, "2026-06-25": 10, "2026-06-30": 1, "2026-07-13": 1, "2026-07-31": 1, "2026-08-03": 2, "2026-08-14": 2, "2026-08-15": 1, "2026-09-03": 1, "2026-10-15": 1}}, "Ximena": {"n": 32, "closed": 31, "median": 16.4, "same": 7, "cats": {"Ayudando": 16, "Tu-Informe": 9, "SAI": 6}, "solo": 12, "urgent": 5, "days": {"2026-05-05": 1, "2026-05-11": 1, "2026-05-19": 1, "2026-06-09": 1, "2026-06-25": 9, "2026-07-10": 1, "2026-07-21": 1, "2026-08-07": 1, "2026-08-15": 1, "2026-07-31": 1, "2026-09-16": 1, "2026-09-23": 1, "2026-09-28": 1, "2026-10-06": 1, "2026-10-07": 2, "2026-10-15": 1, "2026-10-16": 1, "2026-10-19": 1, "2026-11-10": 1, "2026-11-19": 1, "2026-11-27": 1, "2026-12-03": 2}}, "Stefania": {"n": 3, "closed": 0, "median": null, "same": 0, "cats": {"Ayudando": 2, "SAI": 1}, "solo": 2, "urgent": 0, "days": {"2026-09-25": 1, "2026-10-19": 1, "2026-12-16": 1}}}, "others": {"Alejandro Gaitan": 2, "Pamela Andrea Cano Muñoz": 8, "Camila Orozco Salazar": 5, "Juan Carlos Díaz Alzate": 42, "Estefania Triviño": 3}, "topReq": [["Estefania Triviño", 34], ["Ximena Bedoya", 31], ["Lorena Muñoz", 29], ["Estefania Infante", 29], ["Juan Carlos Díaz Alzate", 26]], "days": {"2026-02-09": 1, "2026-02-19": 1, "2026-02-22": 2, "2026-02-23": 2, "2026-03-11": 14, "2026-03-18": 6, "2026-03-19": 3, "2026-03-24": 1, "2026-03-25": 3, "2026-03-16": 1, "2026-03-26": 1, "2026-03-27": 2, "2026-04-07": 1, "2026-04-08": 5, "2026-04-13": 1, "2026-04-14": 4, "2026-04-15": 3, "2026-04-16": 2, "2026-04-20": 2, "2026-04-22": 2, "2026-04-24": 3, "2026-04-27": 1, "2026-04-28": 2, "2026-04-30": 1, "2026-05-05": 9, "2026-05-07": 2, "2026-05-11": 4, "2026-05-12": 6, "2026-05-19": 2, "2026-05-20": 3, "2026-05-21": 1, "2026-05-25": 2, "2026-05-26": 1, "2026-05-27": 1, "2026-05-29": 2, "2026-06-01": 1, "2026-06-04": 2, "2026-06-05": 1, "2026-06-09": 1, "2026-06-17": 3, "2026-06-18": 1, "2026-06-19": 1, "2026-06-23": 2, "2026-06-25": 10, "2026-06-30": 1, "2026-07-02": 1, "2026-07-03": 1, "2026-07-10": 2, "2026-07-13": 1, "2026-07-15": 1, "2026-07-17": 4, "2026-07-21": 1, "2026-07-23": 1, "2026-07-27": 1, "2026-07-28": 3, "2026-07-31": 5, "2026-08-03": 5, "2026-08-07": 1, "2026-08-20": 3, "2026-08-14": 2, "2026-08-15": 1, "2026-08-31": 4, "2026-08-27": 1, "2026-09-03": 2, "2026-09-16": 2, "2026-09-17": 1, "2026-09-18": 3, "2026-09-21": 1, "2026-09-23": 2, "2026-09-25": 3, "2026-09-26": 1, "2026-09-28": 3, "2026-10-01": 1, "2026-10-02": 5, "2026-10-05": 1, "2026-10-03": 1, "2026-10-06": 1, "2026-10-07": 2, "2026-10-08": 1, "2026-10-15": 1, "2026-10-16": 1, "2026-10-19": 6, "2026-10-21": 1, "2026-10-22": 3, "2026-10-26": 5, "2026-10-27": 2, "2026-10-28": 1, "2026-10-29": 1, "2026-11-03": 1, "2026-11-04": 1, "2026-11-10": 1, "2026-11-12": 1, "2026-11-19": 2, "2026-11-20": 5, "2026-11-24": 1, "2026-11-25": 1, "2026-11-27": 3, "2026-12-02": 3, "2026-12-03": 2, "2026-12-04": 2, "2026-12-11": 1, "2026-12-16": 4}, "longestTitle": "Solicitud SAI Homeris_2", "longest": {"title": "Solicitud SAI Homeris_2", "days": 212}}, "commits": {"total": 1499, "byWho": {"Ximena": 18, "Cristian": 265, "Mafe": 405, "Daniel": 811}, "byRepo": {"ijuridica": 740, "ayudando-v2": 360, "ayudando": 181, "sai-superior": 89, "fiscalizacion": 56, "tu-informe": 42, "medicion-obras": 25, "emergencias": 6}, "repoWho": {"tu-informe": {"Ximena": 14, "Cristian": 2, "Mafe": 26}, "fiscalizacion": {"Daniel": 49, "Mafe": 2, "Cristian": 4, "Ximena": 1}, "ayudando-v2": {"Daniel": 81, "Mafe": 156, "Cristian": 123}, "ayudando": {"Daniel": 128, "Mafe": 23, "Cristian": 30}, "medicion-obras": {"Cristian": 8, "Mafe": 15, "Daniel": 2}, "ijuridica": {"Daniel": 498, "Cristian": 89, "Mafe": 150, "Ximena": 3}, "sai-superior": {"Mafe": 30, "Cristian": 7, "Daniel": 52}, "emergencias": {"Daniel": 1, "Mafe": 3, "Cristian": 2}}, "hours": [0, 1, 0, 0, 0, 0, 0, 0, 122, 173, 214, 181, 62, 236, 172, 234, 98, 0, 1, 2, 0, 2, 0, 1], "wd": [161, 385, 396, 244, 302, 6, 5], "months": [10, 7, 39, 55, 86, 117, 225, 72, 173, 434, 196, 85], "days": {"2026-12-10": {"Ximena": 3, "Daniel": 7, "Mafe": 7}, "2026-12-09": {"Ximena": 1, "Cristian": 6, "Mafe": 4, "Daniel": 4}, "2026-12-02": {"Ximena": 1, "Daniel": 1}, "2026-12-01": {"Ximena": 8, "Mafe": 12, "Cristian": 1, "Daniel": 3}, "2026-11-24": {"Ximena": 1, "Cristian": 2, "Daniel": 4}, "2026-10-05": {"Mafe": 2, "Daniel": 48}, "2026-09-23": {"Mafe": 5, "Cristian": 20}, "2026-09-14": {"Mafe": 3, "Daniel": 1}, "2026-08-21": {"Mafe": 3, "Daniel": 3}, "2026-08-20": {"Mafe": 1, "Daniel": 2, "Cristian": 1}, "2026-07-24": {"Mafe": 2}, "2026-07-23": {"Mafe": 1, "Daniel": 20}, "2026-07-22": {"Mafe": 2, "Cristian": 1}, "2026-07-17": {"Mafe": 2, "Cristian": 1, "Daniel": 1}, "2026-07-15": {"Mafe": 1, "Cristian": 19, "Daniel": 42}, "2026-07-10": {"Mafe": 1, "Daniel": 6}, "2026-07-09": {"Mafe": 1}, "2026-07-06": {"Mafe": 2, "Daniel": 13}, "2026-07-02": {"Cristian": 1, "Mafe": 3}, "2026-04-09": {"Mafe": 2, "Daniel": 2, "Cristian": 2}, "2026-12-16": {"Daniel": 10}, "2026-12-14": {"Daniel": 1}, "2026-12-07": {"Daniel": 6}, "2026-12-03": {"Daniel": 3}, "2026-11-11": {"Mafe": 10, "Cristian": 8}, "2026-10-07": {"Daniel": 4, "Cristian": 3}, "2026-10-06": {"Daniel": 4, "Mafe": 2}, "2026-10-02": {"Daniel": 25}, "2026-10-01": {"Daniel": 2, "Cristian": 2}, "2026-07-08": {"Daniel": 1, "Cristian": 2}, "2026-07-07": {"Daniel": 2}, "2026-06-23": {"Cristian": 6, "Daniel": 9}, "2026-06-01": {"Cristian": 1, "Daniel": 1, "Mafe": 1, "Ximena": 1}, "2026-05-15": {"Ximena": 1, "Daniel": 3, "Mafe": 4}, "2026-12-11": {"Daniel": 4}, "2026-11-30": {"Mafe": 3, "Cristian": 2}, "2026-11-27": {"Daniel": 21, "Mafe": 1}, "2026-11-26": {"Daniel": 3, "Mafe": 5, "Cristian": 1}, "2026-11-25": {"Cristian": 3}, "2026-11-23": {"Daniel": 5, "Mafe": 3, "Cristian": 11}, "2026-11-20": {"Mafe": 8, "Cristian": 2, "Daniel": 8}, "2026-11-19": {"Daniel": 10, "Mafe": 3, "Cristian": 5}, "2026-11-18": {"Daniel": 5, "Cristian": 5}, "2026-11-17": {"Cristian": 1, "Daniel": 1}, "2026-11-13": {"Daniel": 8, "Mafe": 4, "Cristian": 4}, "2026-11-12": {"Mafe": 9, "Cristian": 5, "Daniel": 1}, "2026-11-10": {"Cristian": 5, "Mafe": 6, "Daniel": 1}, "2026-11-06": {"Mafe": 2, "Cristian": 1, "Daniel": 3}, "2026-11-05": {"Cristian": 2, "Daniel": 1}, "2026-11-03": {"Cristian": 4, "Mafe": 5, "Daniel": 3}, "2026-10-29": {"Mafe": 2, "Cristian": 5, "Daniel": 2}, "2026-10-28": {"Cristian": 10, "Mafe": 19, "Daniel": 25}, "2026-10-27": {"Cristian": 4, "Daniel": 116}, "2026-10-26": {"Cristian": 6}, "2026-10-23": {"Mafe": 12, "Cristian": 2, "Daniel": 28}, "2026-10-21": {"Mafe": 7, "Cristian": 1, "Daniel": 1}, "2026-10-20": {"Cristian": 3, "Mafe": 2, "Daniel": 1}, "2026-10-19": {"Mafe": 3, "Cristian": 9}, "2026-10-16": {"Cristian": 4, "Mafe": 8, "Daniel": 12}, "2026-10-15": {"Daniel": 9, "Mafe": 2}, "2026-10-14": {"Daniel": 1, "Mafe": 3, "Cristian": 2}, "2026-10-13": {"Mafe": 8, "Cristian": 6, "Daniel": 4}, "2026-10-09": {"Mafe": 10, "Cristian": 7, "Daniel": 7}, "2026-12-04": {"Daniel": 3}, "2026-11-04": {"Daniel": 1}, "2026-10-30": {"Daniel": 1}, "2026-09-25": {"Daniel": 1}, "2026-09-24": {"Mafe": 1}, "2026-09-18": {"Daniel": 1}, "2026-09-16": {"Daniel": 1}, "2026-09-15": {"Daniel": 3}, "2026-09-04": {"Mafe": 1, "Daniel": 1}, "2026-09-03": {"Daniel": 1, "Cristian": 4}, "2026-08-28": {"Daniel": 1}, "2026-08-27": {"Daniel": 16}, "2026-08-24": {"Daniel": 1}, "2026-08-22": {"Daniel": 3}, "2026-08-19": {"Daniel": 4, "Cristian": 1, "Mafe": 3}, "2026-08-17": {"Mafe": 7}, "2026-08-16": {"Mafe": 3, "Cristian": 2}, "2026-07-14": {"Cristian": 1}, "2026-06-11": {"Mafe": 1}, "2026-06-10": {"Daniel": 4, "Mafe": 1}, "2026-06-09": {"Mafe": 1, "Daniel": 6}, "2026-06-05": {"Daniel": 2}, "2026-05-29": {"Cristian": 2, "Mafe": 1}, "2026-04-08": {"Daniel": 2, "Cristian": 3}, "2026-05-27": {"Daniel": 1}, "2026-05-14": {"Cristian": 1, "Daniel": 2}, "2026-04-28": {"Daniel": 1, "Cristian": 1}, "2026-04-24": {"Daniel": 4}, "2026-04-07": {"Daniel": 3}, "2026-04-06": {"Daniel": 6}, "2026-03-27": {"Daniel": 2}, "2026-03-26": {"Daniel": 4}, "2026-03-25": {"Daniel": 4, "Cristian": 2}, "2026-03-24": {"Daniel": 3, "Mafe": 1}, "2026-04-20": {"Cristian": 1}, "2026-04-17": {"Cristian": 1, "Daniel": 1, "Mafe": 2}, "2026-03-18": {"Cristian": 2}, "2026-03-19": {"Cristian": 1}, "2026-03-16": {"Cristian": 1, "Mafe": 2}, "2026-03-10": {"Mafe": 1}, "2026-03-06": {"Cristian": 3}, "2026-03-05": {"Daniel": 3, "Cristian": 2}, "2026-03-04": {"Daniel": 5}, "2026-03-03": {"Cristian": 2}, "2026-01-16": {"Cristian": 2, "Daniel": 1}, "2026-07-31": {"Mafe": 4}, "2026-07-30": {"Mafe": 2}, "2026-02-16": {"Mafe": 1}, "2026-02-05": {"Cristian": 1, "Mafe": 2}, "2026-02-04": {"Cristian": 1}, "2026-02-03": {"Mafe": 1}, "2026-02-02": {"Mafe": 1}, "2026-01-30": {"Daniel": 2}, "2026-09-11": {"Mafe": 21}, "2026-09-09": {"Mafe": 42, "Daniel": 1}, "2026-09-08": {"Mafe": 63}, "2026-07-29": {"Daniel": 36, "Cristian": 18}, "2026-07-28": {"Daniel": 19}, "2026-06-26": {"Cristian": 3, "Daniel": 12, "Mafe": 12}, "2026-06-25": {"Mafe": 6, "Daniel": 18}, "2026-06-24": {"Daniel": 3, "Cristian": 3}, "2026-06-19": {"Mafe": 1, "Daniel": 4}, "2026-06-18": {"Daniel": 8, "Mafe": 2}, "2026-05-26": {"Daniel": 1}, "2026-05-25": {"Daniel": 3, "Mafe": 1}, "2026-05-21": {"Daniel": 1, "Mafe": 1}, "2026-05-19": {"Daniel": 8, "Cristian": 1, "Mafe": 2}, "2026-05-11": {"Daniel": 4, "Cristian": 1}, "2026-05-07": {"Cristian": 2}, "2026-05-06": {"Daniel": 5}, "2026-04-29": {"Daniel": 2}, "2026-04-23": {"Daniel": 12}, "2026-04-22": {"Daniel": 4}, "2026-04-21": {"Daniel": 4}, "2026-04-16": {"Cristian": 2}, "2026-06-02": {"Cristian": 4, "Mafe": 1, "Daniel": 1}, "2026-05-23": {"Cristian": 2}, "2026-07-16": {"Daniel": 18}, "2026-06-03": {"Daniel": 3}, "2026-05-05": {"Daniel": 4}, "2026-05-04": {"Daniel": 2}, "2026-05-28": {"Ximena": 2}, "2026-05-13": {"Cristian": 1, "Daniel": 4, "Mafe": 2}, "2026-07-21": {"Cristian": 1, "Daniel": 2}, "2026-03-20": {"Cristian": 1}, "2026-09-02": {"Mafe": 1}, "2026-09-01": {"Mafe": 1, "Cristian": 1}, "2026-08-31": {"Mafe": 6}, "2026-08-25": {"Mafe": 1}, "2026-08-06": {"Mafe": 1, "Daniel": 3, "Cristian": 2}, "2026-08-05": {"Daniel": 2, "Cristian": 2}, "2026-08-04": {"Cristian": 1, "Daniel": 3}, "2026-06-17": {"Daniel": 2}, "2026-05-20": {"Mafe": 1}, "2026-05-12": {"Mafe": 8, "Daniel": 11}, "2026-05-08": {"Daniel": 4}, "2026-01-28": {"Daniel": 2}, "2026-01-26": {"Daniel": 2}, "2026-01-17": {"Daniel": 1}}, "people": {"Daniel": {"total": 811, "activeDays": 120, "streak": 6, "topDay": "2026-10-27", "topDayN": 116, "topRepo": ["ijuridica", 498], "hours": [0, 0, 0, 0, 0, 0, 0, 0, 89, 91, 65, 89, 16, 170, 94, 142, 55, 0, 0, 0, 0, 0, 0, 0], "wd": [93, 217, 180, 148, 169, 4, 0], "days": {"2026-12-16": 10, "2026-12-14": 1, "2026-12-10": 7, "2026-12-07": 6, "2026-12-03": 3, "2026-10-07": 4, "2026-10-06": 4, "2026-10-02": 25, "2026-10-01": 2, "2026-07-08": 1, "2026-07-07": 2, "2026-07-06": 13, "2026-12-11": 4, "2026-11-27": 21, "2026-11-26": 3, "2026-11-24": 4, "2026-11-23": 5, "2026-11-20": 8, "2026-11-19": 10, "2026-11-18": 5, "2026-11-17": 1, "2026-11-13": 8, "2026-11-12": 1, "2026-11-06": 3, "2026-10-16": 12, "2026-10-15": 9, "2026-10-14": 1, "2026-10-09": 7, "2026-12-09": 4, "2026-12-04": 3, "2026-12-02": 1, "2026-12-01": 3, "2026-11-10": 1, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-10-30": 1, "2026-10-29": 2, "2026-10-28": 25, "2026-10-27": 116, "2026-10-23": 28, "2026-10-20": 1, "2026-09-25": 1, "2026-09-18": 1, "2026-09-16": 1, "2026-09-15": 3, "2026-09-14": 1, "2026-09-04": 1, "2026-09-03": 1, "2026-08-28": 1, "2026-08-27": 16, "2026-08-24": 1, "2026-08-22": 3, "2026-08-21": 3, "2026-08-20": 2, "2026-08-19": 4, "2026-06-10": 4, "2026-06-09": 6, "2026-06-05": 2, "2026-06-01": 1, "2026-04-09": 2, "2026-04-08": 2, "2026-05-27": 1, "2026-04-28": 1, "2026-04-24": 4, "2026-04-07": 3, "2026-04-06": 6, "2026-03-27": 2, "2026-03-26": 4, "2026-03-25": 4, "2026-03-24": 3, "2026-04-17": 1, "2026-03-05": 3, "2026-03-04": 5, "2026-01-30": 2, "2026-10-05": 48, "2026-07-29": 36, "2026-07-28": 19, "2026-07-23": 20, "2026-07-15": 42, "2026-07-10": 6, "2026-06-26": 12, "2026-06-25": 18, "2026-06-24": 3, "2026-06-23": 9, "2026-06-18": 8, "2026-05-26": 1, "2026-05-25": 3, "2026-05-21": 1, "2026-05-19": 8, "2026-05-11": 4, "2026-05-06": 5, "2026-04-29": 2, "2026-04-23": 12, "2026-04-22": 4, "2026-04-21": 4, "2026-07-16": 18, "2026-06-19": 4, "2026-06-03": 3, "2026-09-09": 1, "2026-05-05": 4, "2026-05-04": 2, "2026-10-21": 1, "2026-07-17": 1, "2026-07-21": 2, "2026-10-13": 4, "2026-08-06": 3, "2026-08-05": 2, "2026-08-04": 3, "2026-06-17": 2, "2026-06-02": 1, "2026-05-15": 3, "2026-05-14": 2, "2026-05-13": 4, "2026-05-12": 11, "2026-05-08": 4, "2026-01-28": 2, "2026-01-26": 2, "2026-01-17": 1, "2026-01-16": 1}, "repos": {"fiscalizacion": 49, "ayudando-v2": 81, "ayudando": 128, "medicion-obras": 2, "ijuridica": 498, "sai-superior": 52, "emergencias": 1}, "night": 0, "early": 0}, "Cristian": {"total": 265, "activeDays": 78, "streak": 8, "topDay": "2026-09-23", "topDayN": 20, "topRepo": ["ayudando-v2", 123], "hours": [0, 0, 0, 0, 0, 0, 0, 0, 11, 46, 48, 34, 2, 38, 32, 47, 5, 0, 0, 1, 0, 1, 0, 0], "wd": [32, 44, 113, 39, 33, 2, 2], "days": {"2026-11-24": 2, "2026-07-02": 1, "2026-07-08": 2, "2026-06-23": 6, "2026-06-01": 1, "2026-12-09": 6, "2026-12-01": 1, "2026-11-30": 2, "2026-11-26": 1, "2026-11-25": 3, "2026-11-23": 11, "2026-11-20": 2, "2026-11-19": 5, "2026-11-18": 5, "2026-11-17": 1, "2026-11-13": 4, "2026-11-12": 5, "2026-11-11": 8, "2026-11-10": 5, "2026-11-06": 1, "2026-11-05": 2, "2026-11-03": 4, "2026-10-29": 5, "2026-10-28": 10, "2026-10-27": 4, "2026-10-26": 6, "2026-10-23": 2, "2026-10-21": 1, "2026-10-20": 3, "2026-10-19": 9, "2026-10-16": 4, "2026-10-14": 2, "2026-10-13": 6, "2026-10-09": 7, "2026-10-01": 2, "2026-09-03": 4, "2026-08-19": 1, "2026-08-16": 2, "2026-07-17": 1, "2026-07-14": 1, "2026-05-29": 2, "2026-05-14": 1, "2026-04-20": 1, "2026-04-17": 1, "2026-03-25": 2, "2026-03-18": 2, "2026-03-19": 1, "2026-03-16": 1, "2026-03-06": 3, "2026-03-05": 2, "2026-03-03": 2, "2026-01-16": 2, "2026-04-28": 1, "2026-02-05": 1, "2026-02-04": 1, "2026-09-23": 20, "2026-07-29": 18, "2026-07-15": 19, "2026-06-26": 3, "2026-06-24": 3, "2026-05-07": 2, "2026-04-16": 2, "2026-04-09": 2, "2026-04-08": 3, "2026-06-02": 4, "2026-05-23": 2, "2026-05-19": 1, "2026-05-13": 1, "2026-07-22": 1, "2026-07-21": 1, "2026-03-20": 1, "2026-10-07": 3, "2026-09-01": 1, "2026-08-20": 1, "2026-08-06": 2, "2026-08-05": 2, "2026-08-04": 1, "2026-05-11": 1}, "repos": {"tu-informe": 2, "fiscalizacion": 4, "ayudando-v2": 123, "ayudando": 30, "medicion-obras": 8, "ijuridica": 89, "sai-superior": 7, "emergencias": 2}, "night": 1, "early": 0}, "Mafe": {"total": 405, "activeDays": 82, "streak": 7, "topDay": "2026-09-08", "topDayN": 63, "topRepo": ["ayudando-v2", 156], "hours": [0, 1, 0, 0, 0, 0, 0, 0, 19, 34, 100, 54, 43, 27, 46, 41, 36, 0, 1, 1, 0, 1, 0, 1], "wd": [35, 115, 101, 52, 99, 0, 3], "days": {"2026-10-05": 2, "2026-09-23": 5, "2026-09-14": 3, "2026-08-21": 3, "2026-08-20": 1, "2026-07-24": 2, "2026-07-23": 1, "2026-07-22": 2, "2026-07-17": 2, "2026-07-15": 1, "2026-07-10": 1, "2026-07-09": 1, "2026-07-06": 2, "2026-07-02": 3, "2026-04-09": 2, "2026-11-11": 10, "2026-12-10": 7, "2026-12-09": 4, "2026-12-01": 12, "2026-11-30": 3, "2026-11-27": 1, "2026-11-26": 5, "2026-11-23": 3, "2026-11-20": 8, "2026-11-19": 3, "2026-11-13": 4, "2026-11-12": 9, "2026-11-10": 6, "2026-11-06": 2, "2026-11-03": 5, "2026-10-29": 2, "2026-10-28": 19, "2026-10-23": 12, "2026-10-21": 7, "2026-10-20": 2, "2026-10-19": 3, "2026-10-16": 8, "2026-10-15": 2, "2026-10-14": 3, "2026-10-13": 8, "2026-10-09": 10, "2026-10-06": 2, "2026-09-24": 1, "2026-09-04": 1, "2026-08-19": 3, "2026-08-17": 7, "2026-08-16": 3, "2026-06-11": 1, "2026-06-10": 1, "2026-06-09": 1, "2026-03-24": 1, "2026-03-10": 1, "2026-07-31": 4, "2026-07-30": 2, "2026-04-17": 2, "2026-03-16": 2, "2026-02-16": 1, "2026-02-05": 2, "2026-02-03": 1, "2026-02-02": 1, "2026-09-11": 21, "2026-09-09": 42, "2026-09-08": 63, "2026-06-26": 12, "2026-06-25": 6, "2026-06-19": 1, "2026-06-18": 2, "2026-06-02": 1, "2026-06-01": 1, "2026-05-29": 1, "2026-09-02": 1, "2026-09-01": 1, "2026-08-31": 6, "2026-08-25": 1, "2026-08-06": 1, "2026-05-25": 1, "2026-05-21": 1, "2026-05-20": 1, "2026-05-19": 2, "2026-05-15": 4, "2026-05-13": 2, "2026-05-12": 8}, "repos": {"tu-informe": 26, "fiscalizacion": 2, "ayudando-v2": 156, "ayudando": 23, "medicion-obras": 15, "ijuridica": 150, "sai-superior": 30, "emergencias": 3}, "night": 3, "early": 0}, "Ximena": {"total": 18, "activeDays": 8, "streak": 2, "topDay": "2026-12-01", "topDayN": 8, "topRepo": ["tu-informe", 14], "hours": [0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 1, 4, 1, 1, 0, 4, 2, 0, 0, 0, 0, 0, 0, 0], "wd": [1, 9, 2, 5, 1, 0, 0], "days": {"2026-12-10": 3, "2026-12-09": 1, "2026-12-02": 1, "2026-12-01": 8, "2026-11-24": 1, "2026-05-15": 1, "2026-06-01": 1, "2026-05-28": 2}, "repos": {"tu-informe": 14, "fiscalizacion": 1, "ijuridica": 3}, "night": 0, "early": 0}}, "types": {"fix": 262, "feat": 213, "chore": 60, "refactor": 27, "style": 12, "docs": 10, "ci": 9, "build": 8}, "typedTotal": 609, "activeDays": 162}};
+</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(n,d=0)=>Number(n).toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const COL={Daniel:'#22d3ee',Cristian:'#a78bfa',Mafe:'#f472b6',Ximena:'#fbbf24',Stefania:'#34d399'};
+const GH={Daniel:'ramirezDg',Cristian:'Doandres',Mafe:'Mafe03',Ximena:'xbedoya'};
+const T=D.tickets,C=D.commits;
+const fdate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dlabel=s=>{const d=fdate(s);return `${DIAS[(d.getDay()+6)%7]}, ${d.getDate()} ${MES[d.getMonth()].toLowerCase()} ${d.getFullYear()}`};
+const dshort=s=>{const d=fdate(s);return `${d.getDate()} de ${MESL[d.getMonth()]}`};
+const tcat=k=>k;
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+
+/* ---------- derived ---------- */
+const peakM=(()=>{const mx=Math.max(...T.months);return T.months.map((v,i)=>v===mx?i:-1).filter(i=>i>=0)})();
+const catList=Object.entries(T.cats);
+const sumTop=catList[0];
+const tPeople=Object.entries(T.people).sort((a,b)=>b[1].n-a[1].n);
+const cPeople=Object.entries(C.people).sort((a,b)=>b[1].total-a[1].total);
+const repoBranch={'ijuridica':'todas las ramas','ayudando-v2':'development','ayudando':'fingerprintFacialRecognition','sai-superior':'main','fiscalizacion':'main','tu-informe':'feat/development','medicion-obras':'main','emergencias':'test'};
+const reposN=Object.keys(C.byRepo).length;
+const typed=Object.entries(C.types).slice(0,5);
+const officeN=(()=>{let o=0;C.hours.forEach((v,h)=>{if(h>=8&&h<17)o+=v});return o})();
+const wkendN=C.wd[5]+C.wd[6];
+
+/* ---------- slide templates ---------- */
+const slides=[];
+const S=(cls,html,theme)=>slides.push({cls,html,theme});
+
+S('s-intro',`
+<div class="term rv" style="--d:0"><b>$</b> <span id="typed"></span><span class="cursor"></span></div>
+<div class="mega rv" style="--d:1"><span class="g">PyS</span></div>
+<div class="mega o rv" style="--d:2">WRAPPED</div>
+<div class="year rv" style="--d:3">2 0 2 6</div>
+<p class="sub rv" style="--d:4">Un año completo de tickets y commits del equipo de desarrollo. Veámoslo juntos.</p>
+<div class="go rv" style="--d:5">PRESIONA → PARA EMPEZAR <span>⟶</span></div>`,['#22d3ee','#a78bfa']);
+
+S('',`
+<div class="kick rv">01 · el año en números</div>
+<h2 class="rv" style="--d:1">Este fue <span class="g">nuestro 2026</span></h2>
+<div class="tiles">
+ <div class="card tile rv" style="--d:2"><div class="t">Tickets atendidos</div><div class="n g" data-count="${T.total}">0</div><div class="l">${T.closed} ya están cerrados</div></div>
+ <div class="card tile rv" style="--d:3"><div class="t">Commits</div><div class="n g" data-count="${C.total}">0</div><div class="l">en las ramas acordadas, sin merges</div></div>
+ <div class="card tile rv" style="--d:4"><div class="t">Repositorios</div><div class="n g" data-count="${reposN}">0</div><div class="l">de ayudando a iJurídica</div></div>
+ <div class="card tile rv" style="--d:5"><div class="t">Días con commits</div><div class="n g" data-count="${C.activeDays}">0</div><div class="l">días distintos del año</div></div>
+</div>
+<div class="ratio rv" style="--d:6">→ por cada ticket, el equipo hizo <b>${fmt(C.total/T.total,1)}</b> commits.</div>`,['#22d3ee','#60a5fa']);
+
+S('',`
+<div class="kick rv">02 · tickets mes a mes</div>
+<h2 class="rv" style="--d:1">${cap(peakM.map(i=>MESL[i]).join(' y '))} fue${peakM.length>1?'ron':''} <span class="g">lo más movido</span>
+<small>${T.months[peakM[0]]} tickets abiertos ${peakM.length>1?'en cada uno':''}. El soporte arrancó en febrero con ${T.months[1]} y diciembre va en ${T.months[11]}, con el mes aún sin terminar.</small></h2>
+<div class="chart rv" style="--d:2">${T.months.map((v,i)=>`<div class="col ${peakM.includes(i)?'peak':''}" data-tip="<b>${MESL[i]}</b><br>${v} tickets"><div class="v">${v}</div><div class="bar vfill" data-v="${v/Math.max(...T.months)*100}" style="--d:${i}"></div><div class="m">${MES[i]}</div></div>`).join('')}</div>`,['#a78bfa','#22d3ee']);
+
+S('',`
+<div class="kick rv">03 · productos con más tickets</div>
+<h2 class="rv" style="--d:1"><span class="g">${sumTop[0]}</span> fue el #1<small>${fmt(sumTop[1]/T.total*100)}% de todos los tickets del año fueron sobre ${sumTop[0]}, incluyendo sus módulos.</small></h2>
+<div class="rank">${catList.slice(0,6).map(([k,v],i)=>`<div class="row rv" style="--d:${i+2}"><div class="pos">${i+1}</div><div class="nm">${tcat(k)}</div><div class="track"><div class="fillbar fill" data-vw="${v/sumTop[1]*100}" style="--d:${i}"></div></div><div class="ct" data-count="${v}">0</div></div>`).join('')}</div>
+<div class="chips rv" style="--d:9"><span class="chip mut">módulos de Ayudando →</span>${Object.entries(T.subs).map(([k,v])=>`<span class="chip">${k}<b>${v}</b></span>`).join('')}</div>`,['#f472b6','#a78bfa']);
+
+const closedPct=T.closed/T.total*100, R=96, LEN=2*Math.PI*R;
+S('',`
+<div class="kick rv">04 · cierre de tickets</div>
+<h2 class="rv" style="--d:1">Cerramos <span class="g">${fmt(closedPct)}%</span> de todo lo que llegó</h2>
+<div class="res">
+ <div class="donut rv" style="--d:2"><svg viewBox="0 0 220 220"><defs><linearGradient id="gr"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><circle class="bgc" cx="110" cy="110" r="${R}"/><circle class="fg" cx="110" cy="110" r="${R}" style="--len:${LEN};--off:${LEN*(1-closedPct/100)}"/></svg><div class="mid"><b class="g" data-count="${T.closed}">0</b><span>DE ${T.total} CERRADOS</span></div></div>
+ <div class="facts">
+  <div class="card fact rv" style="--d:3"><div class="n g" data-count="${T.same}">0</div><div class="l">resueltos el mismo día (${fmt(T.same/T.total*100)}%)</div></div>
+  <div class="card fact rv" style="--d:4"><div class="n g" data-count="${T.week}">0</div><div class="l">resueltos en una semana o menos</div></div>
+  <div class="card fact rv" style="--d:5"><div class="n g" data-count="${T.median}" data-dec="1">0</div><div class="l">días: tiempo mediano de resolución</div></div>
+  <div class="card fact rv" style="--d:6"><div class="n g" data-count="${(T.prio['Alta']||0)+(T.prio['Muy urgente']||0)}">0</div><div class="l">tickets de prioridad alta o muy urgente, ya atendidos</div></div>
+ </div>
+</div>
+<div class="foot rv" style="--d:7">El más largo: «${T.longest.title}», ${T.longest.days} días hasta su solución. Día más cargado: ${dshort(T.busiest[0])} con ${T.busiest[1]} tickets.</div>`,['#34d399','#22d3ee']);
+
+const maxT=tPeople[0][1].n;
+S('',`
+<div class="kick rv">05 · el equipo en tickets</div>
+<h2 class="rv" style="--d:1">Quién cargó <span class="g">con el soporte</span></h2>
+<div class="team">${tPeople.map(([n,p],i)=>`<div class="card person tilt rv" style="--d:${i+2};--pc:${COL[n]}"><div class="av">${n[0]}</div><div class="pn">${n}</div><div class="big" data-count="${p.n}">0</div><div class="u">tickets asignados</div><div class="track"><i class="fill" data-vw="${p.n/maxT*100}" style="--d:${i}"></i></div>
+<dl><dt>Cerrados</dt><dd>${p.n?fmt(p.closed/p.n*100):0}%</dd><dt>Mediana</dt><dd>${p.median!=null?p.median+' días':'—'}</dd><dt>Mismo día</dt><dd>${p.same}</dd><dt>Más en</dt><dd>${Object.keys(p.cats)[0]||'—'}</dd></dl></div>`).join('')}</div>
+<div class="foot rv" style="--d:8">Un ticket con varios técnicos cuenta para cada uno. «Mediana» = tiempo entre apertura y solución.</div>`,['#fbbf24','#f472b6']);
+
+S('',`
+<div class="hm-head">
+ <div><div class="kick rv">06 · tu año, día a día</div>
+ <h2 class="rv" style="--d:1" id="hmTitle">Cada cuadro es <span class="g">un día de trabajo</span></h2></div>
+ <div class="tabs rv" style="--d:2" id="tabs"><button class="on" data-m="commits">COMMITS</button><button data-m="tickets">TICKETS</button></div>
+</div>
+<div class="filters rv" style="--d:3" id="filters"></div>
+<div class="card hmwrap rv" style="--d:4"><div class="hm"><div></div><div class="months" id="months"></div><div class="dows"><span></span><span>Lun</span><span></span><span>Mié</span><span></span><span>Vie</span><span></span></div><div class="cells cm" id="cells"></div></div>
+<div class="legend"><span id="lgl">Menos</span><i style="background:#151b2b"></i><i id="l1"></i><i id="l2"></i><i id="l3"></i><i id="l4"></i><span>Más</span></div></div>
+<div class="hstats rv" style="--d:5" id="hstats"></div>`,['#39d353','#22d3ee']);
+
+const maxR=Math.max(...Object.values(C.byRepo));
+S('',`
+<div class="kick rv">07 · repositorios</div>
+<h2 class="rv" style="--d:1">Donde más <span class="g">se construyó</span><small>${fmt(Object.values(C.byRepo)[0]/C.total*100)}% de los commits cayeron en ${Object.keys(C.byRepo)[0]}. Cada barra se parte por autor.</small></h2>
+<div class="repos">${Object.entries(C.byRepo).map(([r,v],i)=>{const w=C.repoWho[r];return `<div class="repo rv" style="--d:${i+2}"><div class="pos">${i+1}</div><div class="nm">${r}<span class="br">⎇ ${repoBranch[r]||''}</span></div><div class="stack" style="width:${Math.max(v/maxR*100,4)}%">${Object.entries(w).sort((a,b)=>b[1]-a[1]).map(([n,x])=>`<i data-tip="<b>${n}</b><br>${x} commits en ${r}" data-vw="${x/v*100}" style="background:${COL[n]}"></i>`).join('')}</div><div class="ct" data-count="${v}">0</div></div>`}).join('')}</div>
+<div class="lg rv" style="--d:11">${Object.keys(GH).map(n=>`<span><i style="background:${COL[n]}"></i>${n}</span>`).join('')}</div>`,['#22d3ee','#34d399']);
+
+S('',`
+<div class="kick rv">08 · el código, por persona</div>
+<h2 class="rv" style="--d:1">Quién empujó <span class="g">más commits</span></h2>
+<div class="authors">${cPeople.map(([n,p],i)=>`<div class="card auth tilt rv" style="--d:${i+2};--pc:${COL[n]}"><div class="pos">#${i+1}</div><div class="nm">${n}</div><div class="gh">@${GH[n]}</div><div class="big" data-count="${p.total}">0</div><div class="pct">${fmt(p.total/C.total*100,1)}% del total</div>
+<ul><li><span>Días activos</span><b>${p.activeDays}</b></li><li><span>Día récord</span><b>${dshort(p.topDay)} · ${p.topDayN}</b></li><li><span>Repo favorito</span><b>${p.topRepo[0]}</b></li><li><span>Racha hábil</span><b>${p.streak} días</b></li></ul></div>`).join('')}</div>
+<div class="share rv" style="--d:7">${cPeople.map(([n,p])=>`<i data-tip="<b>${n}</b><br>${fmt(p.total/C.total*100,1)}%" data-vw="${p.total/C.total*100}" style="background:${COL[n]}"></i>`).join('')}</div>
+<div class="foot rv" style="--d:8">Cuenta commits sin merges, hora de Colombia. Un mismo día puede incluir trabajo acumulado.</div>`,['#a78bfa','#f472b6']);
+
+const hmax=Math.max(...C.hours), wmax=Math.max(...C.wd);
+const peakH=C.hours.indexOf(hmax), peakD=C.wd.indexOf(wmax);
+const h12=h=>`${h%12||12}${h<12?'am':'pm'}`;
+S('',`
+<div class="kick rv">09 · el ritmo del equipo</div>
+<h2 class="rv" style="--d:1">${fmt(officeN/C.total*100,1)}% de los commits fueron <span class="g">en horario laboral</span><small>Entre las 8am y las 5pm. Hora pico: ${h12(peakH)}. Día más activo: ${['lunes','martes','miércoles','jueves','viernes','sábado','domingo'][peakD]}. En fin de semana solo ${wkendN} commits.</small></h2>
+<div class="rhy"><div class="card panel rv" style="--d:2"><h3>Commits por hora del día</h3><div class="mini">${C.hours.map((v,h)=>`<div class="col ${h>=8&&h<17?'':'off'} ${h===peakH?'peak':''}" data-tip="<b>${h12(h)}</b><br>${v} commits"><div class="v">${v}</div><div class="bar vfill" data-v="${v/hmax*100}" style="--d:${h/2}"></div><div class="m">${h%3===0?h:''}</div></div>`).join('')}</div></div>
+<div class="card panel rv" style="--d:3"><h3>Por día de la semana</h3><div class="mini">${C.wd.map((v,i)=>`<div class="col ${i===peakD?'peak':''} ${i>4?'off':''}" data-tip="<b>${DIAS[i]}</b><br>${v} commits"><div class="v">${v}</div><div class="bar vfill" data-v="${v/wmax*100}" style="--d:${i}"></div><div class="m">${DIAS[i]}</div></div>`).join('')}</div></div></div>`,['#fbbf24','#22d3ee']);
+
+const t0=typed[0],t1=typed[1];
+S('',`
+<div class="kick rv">10 · tipos de commit</div>
+<h2 class="rv" style="--d:1">${t0[1]>t1[1]?'Arreglamos más de lo que':'Construimos más de lo que'} <span class="g">${t0[1]>t1[1]?'construimos':'arreglamos'}</span><small>De ${fmt(C.typedTotal)} commits con formato convencional (feat, fix, chore…).</small></h2>
+<div class="types"><div>${typed.map(([k,v],i)=>`<div class="type rv" style="--d:${i+2}"><div class="pos">${i+1}</div><div class="nm">${k}</div><div class="track"><i class="fill" data-vw="${v/t0[1]*100}" style="--d:${i}"></i></div><div class="ct" data-count="${v}">0</div></div>`).join('')}</div>
+<div class="vs"><div class="card rv" style="--d:3"><div class="n g" data-count="${C.types.fix||0}">0</div><div class="l">commits <b class="mono">fix</b>: bugs corregidos</div></div><div class="card rv" style="--d:4"><div class="n g" data-count="${C.types.feat||0}">0</div><div class="l">commits <b class="mono">feat</b>: funcionalidades nuevas</div></div></div></div>`,['#f472b6','#fbbf24']);
+
+/* awards */
+const best=(arr,f)=>arr.reduce((a,b)=>f(b)>f(a)?b:a);
+const aCommits=cPeople[0];
+const aTickets=tPeople[0];
+const fast=best(tPeople.filter(([n,p])=>p.n>=10&&p.median!=null),([n,p])=>-p.median);
+const epic=best(cPeople,([n,p])=>p.topDayN);
+const strk=best(cPeople,([n,p])=>p.streak);
+const perfect=tPeople.filter(([n,p])=>p.n>=10&&p.closed===p.n).sort((a,b)=>b[1].n-a[1].n)[0];
+const v2=Object.entries(C.repoWho['ayudando-v2']).sort((a,b)=>b[1]-a[1])[0];
+const aw=[
+ ['👑','Rey del commit',aCommits[0],`${fmt(aCommits[1].total)} commits, el ${fmt(aCommits[1].total/C.total*100)}% del equipo.`],
+ ['🎫','Más tickets',aTickets[0],`${aTickets[1].n} tickets asignados durante el año.`],
+ ['⚡','Velocista',fast[0],`Mediana de ${fast[1].median} días por ticket. ${fast[1].same} resueltos el mismo día.`],
+ ['💥','Día épico',epic[0],`${epic[1].topDayN} commits el ${dshort(epic[1].topDay)}.`],
+ ['🔥','Racha más larga',strk[0],`${strk[1].streak} días hábiles seguidos haciendo commits.`],
+ perfect?['✅','Cierre perfecto',perfect[0],`${perfect[1].closed} de ${perfect[1].n} tickets cerrados (100%).`]:['🏗️','Dueño de ayudando-v2',v2[0],`${v2[1]} commits en la v2.`]
+];
+S('',`
+<div class="kick rv">11 · los premios</div>
+<h2 class="rv" style="--d:1">Y los premios del año <span class="g">son para…</span></h2>
+<div class="awards">${aw.map(([ic,t,w,d],i)=>`<div class="card award tilt rv" style="--d:${i+2};--pc:${COL[w]}"><div class="ic">${ic}</div><div class="t">${t}</div><div class="w">${w}</div><div class="d">${d}</div></div>`).join('')}</div>`,['#fbbf24','#a78bfa']);
+
+S('s-end',`
+<div class="kick rv" style="justify-content:center">fin del wrapped</div>
+<h2 class="rv" style="--d:1">Gracias, <span class="g">equipo</span></h2>
+<p class="sub rv" style="--d:2">${fmt(T.total)} tickets y ${fmt(C.total)} commits después, 2026 queda en los libros.</p>
+<div class="names rv" style="--d:3">${Object.keys(COL).map(n=>`<span style="--pc:${COL[n]}">${n}</span>`).join('')}</div>
+<button class="replay rv" style="--d:4" id="replay">↺ VER DE NUEVO</button>`,['#22d3ee','#f472b6']);
+
+/* ---------- mount ---------- */
+const stage=$('#stage'),segs=$('#segs');
+slides.forEach((s,i)=>{const e=document.createElement('section');e.className='slide '+s.cls;e.innerHTML=s.html;stage.appendChild(e);s.el=e;
+  const g=document.createElement('div');g.className='seg';g.onclick=()=>go(i);segs.appendChild(g);s.seg=g});
+$$('.rv').forEach(e=>{});
+let cur=-1;
+function countUp(el){const to=+el.dataset.count,dec=+el.dataset.dec||0,t0=performance.now(),dur=1600,delay=500;
+  el.textContent=fmt(0,dec);
+  (function f(t){const p=Math.min(1,Math.max(0,(t-t0-delay)/dur)),e=1-Math.pow(1-p,4);el.textContent=fmt(to*e,dec);if(p<1&&el.closest('.active'))requestAnimationFrame(f);else if(p>=1)el.textContent=fmt(to,dec)})(t0)}
+function enter(i){const el=slides[i].el;
+  $$('[data-count]',el).forEach(countUp);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    $$('[data-v]',el).forEach(b=>b.style.setProperty('--v',b.dataset.v+'%'));
+    $$('[data-vw]',el).forEach(b=>{b.style.setProperty('--v',b.dataset.vw+'%');if(b.tagName==='I'&&b.parentElement.classList.contains('stack')||b.parentElement.classList.contains('share'))b.style.width=b.dataset.vw+'%'});
+  }));
+  if(i===0)typeIntro();
+  if(i===6)renderHM(true);
+  if(i===slides.length-1)burst();
+}
+function leave(i){const el=slides[i].el;
+  $$('[data-v]',el).forEach(b=>b.style.setProperty('--v','0%'));
+  $$('[data-vw]',el).forEach(b=>{b.style.setProperty('--v','0%');if(b.tagName==='I'&&(b.parentElement.classList.contains('stack')||b.parentElement.classList.contains('share')))b.style.width='0'});}
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;const prev=cur;cur=i;
+  slides.forEach((s,k)=>{s.el.classList.toggle('active',k===i);s.el.classList.toggle('past',k<i);s.seg.classList.toggle('done',k<=i)});
+  if(prev>=0)setTimeout(()=>{if(cur!==prev)leave(prev)},700);
+  const th=slides[i].theme;document.documentElement.style.setProperty('--a',th[0]);document.documentElement.style.setProperty('--b',th[1]);
+  netColor=th[0];$('#cnt').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  enter(i);if(auto)resetAuto();}
+$('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f'||e.key==='F')toggleFS();else if(e.key==='a'||e.key==='A')toggleAuto();});
+function toggleFS(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+$('#fs').onclick=toggleFS;
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1))},{passive:true});
+addEventListener('wheel',(()=>{let lock=0;return e=>{if(e.target.closest('.hmwrap'))return;if(Date.now()<lock||Math.abs(e.deltaY)<25)return;lock=Date.now()+900;go(cur+(e.deltaY>0?1:-1))}})(),{passive:true});
+let auto=false,autoT;function resetAuto(){clearTimeout(autoT);autoT=setTimeout(()=>{cur<slides.length-1?go(cur+1):toggleAuto()},11000)}
+function toggleAuto(){auto=!auto;$('#auto').classList.toggle('on',auto);$('#auto').textContent=auto?'❚❚':'▶';auto?resetAuto():clearTimeout(autoT)}
+$('#auto').onclick=toggleAuto;
+$('#replay').onclick=()=>{go(0)};
+
+/* intro typing */
+let typing=0;function typeIntro(){const t=$('#typed'),txt='pys --wrapped --year 2026 --team all';const id=++typing;t.textContent='';let i=0;
+  (function k(){if(id!==typing||i>txt.length)return;t.textContent=txt.slice(0,i++);setTimeout(k,45)})()}
+
+/* tooltips + card glow/tilt */
+const tip=$('#tip');
+document.addEventListener('mousemove',e=>{
+  const t=e.target.closest('[data-tip]');
+  if(t){tip.innerHTML=t.dataset.tip;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-12,e.clientX+16)+'px';tip.style.top=(e.clientY+16)+'px'}else tip.style.opacity=0;
+  const c=e.target.closest('.card');
+  if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+    if(c.classList.contains('tilt')&&c.closest('.active')){c.style.transform=`perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg) translateY(-4px)`;c.style.transition='transform .08s'}}
+});
+document.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.tilt');if(c&&!c.contains(e.relatedTarget)){c.style.transform='';c.style.transition=''}});
+
+/* ---------- heatmap ---------- */
+let hmMode='commits',hmWho='Todos';
+function dataFor(mode,who){
+  if(mode==='commits'){
+    if(who==='Todos'){const o={};for(const [d,m] of Object.entries(C.days))o[d]=Object.values(m).reduce((a,b)=>a+b,0);return o}
+    return C.people[who].days}
+  return who==='Todos'?T.days:T.people[who].days}
+function breakdown(mode,d){const out=[];
+  const src=mode==='commits'?Object.fromEntries(Object.entries(C.people).map(([n,p])=>[n,p.days])):Object.fromEntries(Object.entries(T.people).map(([n,p])=>[n,p.days]));
+  for(const [n,dd] of Object.entries(src))if(dd[d])out.push([n,dd[d]]);return out.sort((a,b)=>b[1]-a[1])}
+function bizStreak(map){let best=0,cur=0;for(let d=new Date(2026,0,1);d.getFullYear()===2026;d.setDate(d.getDate()+1)){
+  const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,wd=d.getDay();
+  if(wd>0&&wd<6){if(map[k]){cur++;best=Math.max(best,cur)}else cur=0}}return best}
+function renderHM(anim){
+  const map=dataFor(hmMode,hmWho),vals=Object.values(map).filter(v=>v>0).sort((a,b)=>a-b);
+  const q=p=>vals.length?vals[Math.min(vals.length-1,Math.floor(vals.length*p))]:1,q1=q(.35),q2=q(.65),q3=q(.9);
+  const lvl=v=>!v?0:v<=q1?1:v<=q2?2:v<=q3?3:4;
+  const cells=$('#cells'),months=$('#months');
+  cells.className='cells '+(hmMode==='commits'?'cm':'ct');
+  const unit=hmMode==='commits'?'commits':'tickets';
+  const first=new Date(2025,11,28);let html='',mh='';
+  for(let c=0;c<53;c++){for(let r=0;r<7;r++){const d=new Date(first);d.setDate(first.getDate()+c*7+r);
+    const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    if(d.getFullYear()!==2026){html+=`<div class="cell em"></div>`;continue}
+    const v=map[k]||0,l=lvl(v);if(r===0||true){if(d.getDate()<=7&&r===0&&false){}}
+    if(d.getDate()===1)mh+=`<span style="grid-column:${c+1}">${MES[d.getMonth()]}</span>`;
+    const bd=hmWho==='Todos'?breakdown(hmMode,k):[];
+    const tipTxt=`<b>${v} ${v===1?unit.slice(0,-1):unit}</b> · ${dlabel(k)}`+(bd.length?'<br>'+bd.map(([n,x])=>`<span style="color:${COL[n]}">●</span> ${n} ${x}`).join('<br>'):'');
+    html+=`<div class="cell show l${l}" style="--i:${c}" data-tip="${tipTxt.replace(/"/g,'&quot;')}"></div>`}}
+  cells.innerHTML=html;months.innerHTML=mh;
+  const pal=hmMode==='commits'?['#0e4429','#006d32','#26a641','#39d353']:['#0b3a4a','#0e6a86','#1ba8cc','#5ee7ff'];
+  pal.forEach((c,i)=>$('#l'+(i+1)).style.background=c);
+  if(!anim){$$('.cell.show',cells).forEach(c=>{c.style.transition='none'})}
+  const entries=Object.entries(map).filter(([,v])=>v>0),total=entries.reduce((a,[,v])=>a+v,0),top=entries.sort((a,b)=>b[1]-a[1])[0];
+  const mon=Array(12).fill(0);entries.forEach(([k,v])=>mon[+k.slice(5,7)-1]+=v);const pm=mon.indexOf(Math.max(...mon));
+  $('#hstats').innerHTML=[[fmt(total),unit+' en el año'],[entries.length,'días con actividad'],[top?`${dshort(top[0])}`:'—',top?`día récord · ${top[1]} ${unit}`:'día récord'],[total?MESL[pm]:'—',`mes pico · ${mon[pm]} ${unit}`],[bizStreak(map),'racha hábil más larga (días)']].map(([n,l])=>`<div class="card hstat"><div class="n g">${n}</div><div class="l">${l}</div></div>`).join('');
+  $('#hmTitle').innerHTML=hmMode==='commits'?`Cada cuadro es <span class="g">un día de commits</span>`:`Cada cuadro es <span class="g">un día de tickets</span>`;
+}
+function renderFilters(){const names=hmMode==='commits'?['Todos','Daniel','Cristian','Mafe','Ximena']:['Todos','Daniel','Cristian','Mafe','Ximena','Stefania'];
+  if(!names.includes(hmWho))hmWho='Todos';
+  $('#filters').innerHTML=names.map(n=>`<button data-w="${n}" class="${n===hmWho?'on':''}" style="--pc:${COL[n]||'#eaf2ff'}">${n==='Todos'?'':'<i></i>'}${n==='Todos'?'Todos':n}</button>`).join('')+(hmMode==='commits'?`<span class="mut mono" style="font-size:.72rem;align-self:center;margin-left:.6rem">por @${Object.values(GH).join(' · @')}</span>`:'');
+  $$('#filters button').forEach(b=>b.onclick=()=>{hmWho=b.dataset.w;renderFilters();renderHM(true)})}
+$$('#tabs button').forEach(b=>b.onclick=()=>{hmMode=b.dataset.m;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));renderFilters();renderHM(true)});
+renderFilters();
+
+/* ---------- network background ---------- */
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,pts=[],netColor='#22d3ee',mouse={x:-999,y:-999};
+function rs(){const r=devicePixelRatio||1;W=cv.width=innerWidth*r;H=cv.height=innerHeight*r;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
+  const n=Math.round(innerWidth*innerHeight/20000);pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35*r,vy:(Math.random()-.5)*.35*r}))}
+addEventListener('resize',rs);rs();addEventListener('mousemove',e=>{const r=devicePixelRatio||1;mouse.x=e.clientX*r;mouse.y=e.clientY*r});
+function frame(){cx.clearRect(0,0,W,H);const r=devicePixelRatio||1,L=140*r;cx.fillStyle=netColor;cx.strokeStyle=netColor;
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    const dx=p.x-mouse.x,dy=p.y-mouse.y,dd=dx*dx+dy*dy;if(dd<(160*r)**2){p.x+=dx*.0035;p.y+=dy*.0035}
+    cx.globalAlpha=.55;cx.beginPath();cx.arc(p.x,p.y,1.4*r,0,7);cx.fill()}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+    if(d<L*L){cx.globalAlpha=(1-Math.sqrt(d)/L)*.22;cx.lineWidth=r*.8;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  requestAnimationFrame(frame)}
+frame();
+
+/* ---------- confetti ---------- */
+const cf=$('#confetti'),cc=cf.getContext('2d');let parts=[],cfOn=false;
+function burst(){cf.width=innerWidth;cf.height=innerHeight;const cols=Object.values(COL).concat(['#39d353','#fff']);
+  parts=Array.from({length:220},()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.62,vx:(Math.random()-.5)*20,vy:-Math.random()*22-6,s:Math.random()*8+4,c:cols[Math.random()*cols.length|0],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:1}));
+  if(!cfOn){cfOn=true;requestAnimationFrame(cfFrame)}}
+function cfFrame(){cc.clearRect(0,0,cf.width,cf.height);parts.forEach(p=>{p.vy+=.5;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.004;
+  cc.save();cc.globalAlpha=Math.max(p.l,0);cc.translate(p.x,p.y);cc.rotate(p.r);cc.fillStyle=p.c;cc.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cc.restore()});
+  parts=parts.filter(p=>p.l>0&&p.y<cf.height+40);if(parts.length)requestAnimationFrame(cfFrame);else{cfOn=false;cc.clearRect(0,0,cf.width,cf.height)}}
+
+go(0);
+</script>
+</body>
+</html>
