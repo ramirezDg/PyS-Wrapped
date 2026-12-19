@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PyS Wrapped 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%23070b16'/%3E%3Crect x='2' y='2' width='60' height='60' rx='13' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='38' fill='url(%23g)'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#070b16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -358,6 +360,16 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 .msg2 p{font-size:1.2rem;line-height:1.6;margin-top:2.2rem;color:var(--ink)}
 .msg2 .by{display:flex;align-items:center;gap:.8rem;margin-top:1.3rem;font:600 .85rem var(--mono);letter-spacing:.15em;color:var(--pc);text-transform:uppercase}
 .msg2 .by i{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#06080f;font:700 1rem var(--sans);font-style:normal;letter-spacing:0}
+
+/* github metrics */
+.gmini{display:flex;align-items:flex-end;gap:.35rem;height:11rem}
+.gmini .col{gap:.35rem}.gmini .col .m{font-size:.6rem;letter-spacing:0}.gmini .col .v{font-size:.72rem}
+.gnote{margin-top:1.2rem;padding:1rem 1.4rem;font-size:1rem;color:var(--mut);line-height:1.5;border-left:3px solid var(--a)}
+.gnote b{color:var(--ink)}
+.gtiles{margin-top:1.6rem}.gtiles .tile{padding:1.3rem 1.5rem}.gtiles .tile .n{font-size:3.2rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.4rem}
+.grid2 .mb{grid-template-columns:1.4rem 10rem 1fr 3.6rem;margin:.55rem 0}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.grid2 .mb{grid-template-columns:1.2rem 7rem 1fr 3rem}}
 @media (max-width:900px){.qopts{grid-template-columns:1fr}.qq{font-size:2rem}.cards5{flex-wrap:wrap}.p3,.theme-grid,.tech-grid{grid-template-columns:1fr}.th{grid-template-columns:1.5rem 8rem 1fr 2.5rem}.pname{font-size:3rem}.phead{flex-wrap:wrap}}
 @media (max-width:900px){
   html{font-size:13px}
@@ -575,6 +587,41 @@ function renderTech(){const d=dsel(tcWho),l=Object.entries(d.langs).slice(0,7),s
   $('#tcLang').innerHTML=l.map(([k,v],i)=>bar(k,v,lm,i)).join('');$('#tcStack').innerHTML=s.map(([k,v],i)=>bar(k,v,sm,i)).join('');
   $('#tcStats').innerHTML=[[fmt(d.add),'líneas añadidas'],[fmt(d.dele),'líneas eliminadas'],[fmt(d.files),'archivos modificados']].map(([n,t])=>`<div class="card hstat"><div class="n g">${n}</div><div class="l">${t}</div></div>`).join('')}
 
+
+
+/* ---------- github metrics ---------- */
+const G=D.gh,PR=G.pr,CI=G.ci;
+const dur=m=>m<1?'<1 min':m<60?fmt(m,m<10?1:0)+' min':fmt(m/60,1)+' h';
+const pmx=Math.max(...PR.byMonth),bmx=Object.values(PR.byBase)[0];
+S('',`
+<div class="kick rv">pull requests</div>
+<h2 class="rv" style="--d:1">Cómo llega el código <span class="g">a producción</span><small>${PR.total} PRs en 2026. El flujo con PRs arrancó en noviembre: ${PR.byMonth[10]+PR.byMonth[11]} de ${PR.total}.</small></h2>
+<div class="tiles gtiles">
+ <div class="card tile rv" style="--d:2"><div class="t">PRs abiertos</div><div class="n g" data-count="${PR.total}">0</div><div class="l">${Object.entries(PR.byRepo).map(([r,n])=>r+' '+n).join(' · ')}</div></div>
+ <div class="card tile rv" style="--d:3"><div class="t">Fusionados</div><div class="n g" data-count="${PR.merged}">0</div><div class="l">${fmt(PR.merged/PR.total*100)}% de los PRs</div></div>
+ <div class="card tile rv" style="--d:4"><div class="t">Mediana hasta fusionar</div><div class="n g">${dur(PR.medMin)}</div><div class="l">${PR.under1h} de ${PR.merged} en menos de 1 hora</div></div>
+ <div class="card tile rv" style="--d:5"><div class="t">Líneas movidas</div><div class="n g">${fmt((PR.add+PR.del)/1000,0)}k</div><div class="l"><em class="pl">+${fmt(PR.add)}</em> <em class="mi">−${fmt(PR.del)}</em> · mediana ${PR.medSize} por PR</div></div>
+</div>
+<div class="grid2 rv" style="--d:6">
+ <div class="card panel"><h3>PRs por mes</h3><div class="gmini">${PR.byMonth.map((v,i)=>`<div class="col ${v===pmx?'peak':''}" data-tip="<b>${MESL[i]}</b><br>${v} PRs"><div class="v">${v||''}</div><div class="bar vfill" data-v="${v/pmx*100}" style="--d:${i/3}"></div><div class="m">${MES[i]}</div></div>`).join('')}</div></div>
+ <div class="card panel"><h3>Hacia qué rama · y quién los abre</h3>${Object.entries(PR.byBase).map(([k,v],i)=>`<div class="mb"><span class="pos">${i+1}</span><span>${k}</span><div class="track"><i class="fill" data-vw="${v/bmx*100}" style="--d:${i}"></i></div><b>${v}</b></div>`).join('')}<div class="chips" style="margin-top:.9rem">${Object.entries(PR.byAuthor).map(([n,a])=>`<span class="chip" style="color:${COL[n]}">${n}<b>${a.n}</b></span>`).join('')}</div></div>
+</div>
+<div class="gnote rv" style="--d:7">Oportunidad 2027: solo <b>${PR.reviewed} de ${PR.total}</b> PRs tuvieron revisión o comentarios. Las <b>revisiones cruzadas</b> pueden ser el siguiente salto de calidad del equipo.</div>`,['#a78bfa','#22d3ee']);
+
+const wfMx=CI.workflows[0].n,brMx=Object.values(G.branches)[0];
+S('',`
+<div class="kick rv">automatización y ramas</div>
+<h2 class="rv" style="--d:1">La fábrica de <span class="g">entregas</span><small>Pruebas y despliegues automáticos en GitHub Actions desde el ${dshort(CI.since)}, más las ramas vivas de cada repo.</small></h2>
+<div class="tiles gtiles">
+ <div class="card tile rv" style="--d:2"><div class="t">Ejecuciones automáticas</div><div class="n g" data-count="${CI.runs}">0</div><div class="l">sin contar ${CI.skipped} omitidas</div></div>
+ <div class="card tile rv" style="--d:3"><div class="t">Con éxito</div><div class="n g" data-count="${Math.round(CI.ok/CI.runs*100)}">0</div><div class="l">por ciento · ${CI.ok} de ${CI.runs}</div></div>
+ <div class="card tile rv" style="--d:4"><div class="t">Despliegues web</div><div class="n g" data-count="${CI.deploys}">0</div><div class="l">${fmt(CI.deploysOk/CI.deploys*100)}% salieron bien</div></div>
+ <div class="card tile rv" style="--d:5"><div class="t">Ramas vivas</div><div class="n g" data-count="${G.branchTotal}">0</div><div class="l">en ${Object.keys(G.branches).length} repositorios</div></div>
+</div>
+<div class="grid2 rv" style="--d:6">
+ <div class="card panel"><h3>Workflows · ejecuciones y % de éxito</h3>${CI.workflows.slice(0,5).map((w,i)=>`<div class="mb" data-tip="<b>${w.name}</b><br>${w.ok} ok · ${w.fail} fallos · ${w.cancel} canceladas"><span class="pos">${i+1}</span><span>${w.name}</span><div class="track"><i class="fill" data-vw="${w.ok/w.n*100}" style="--d:${i}"></i></div><b>${Math.round(w.ok/w.n*100)}%</b></div>`).join('')}<div class="foot">de ${CI.workflows.slice(0,5).map(w=>w.n).join(' · ')} ejecuciones</div></div>
+ <div class="card panel"><h3>Ramas por repositorio</h3>${Object.entries(G.branches).slice(0,6).map(([r,v],i)=>`<div class="mb"><span class="pos">${i+1}</span><span>${r}</span><div class="track"><i class="fill" data-vw="${v/brMx*100}" style="--d:${i}"></i></div><b>${v}</b></div>`).join('')}</div>
+</div>`,['#34d399','#22d3ee']);
 
 /* ---------- quiz ---------- */
 const QZ=(()=>{const names=cPeople.map(([n])=>n),P=n=>C.people[n];
