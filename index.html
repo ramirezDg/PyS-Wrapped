@@ -415,6 +415,24 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 .mch .ct{font:.78rem var(--mono);color:var(--mut)}
 .seg.skip{opacity:.25}
 @media (max-width:900px){.tl{flex-direction:column;height:auto;padding-left:1.8rem;gap:1.2rem}.tl::before{left:.5rem;right:auto;top:0;bottom:0;width:2px;height:auto}.tli .dot{left:.5rem;top:.3rem;margin:0 0 0 -.55rem}.tli .c{position:static;transform:none;width:auto;text-align:left}.tli .c::after{display:none}.goals{grid-template-columns:1fr}.mhead h3{font-size:1.8rem}}
+
+/* Mafe message */
+.mf{--pc:#f472b6;display:flex;flex-direction:column;gap:1.3rem;max-width:88rem;margin-top:.2rem}
+.mf .big{font-size:2.1rem;font-weight:600;letter-spacing:-.02em;line-height:1.35;position:relative;padding-left:3.4rem}
+.mf .big::before{content:"\201C";position:absolute;left:0;top:-.6rem;font:700 6rem/1 var(--sans);color:var(--pc);opacity:.5}
+.mf .big em{font-style:normal;color:var(--pc)}
+.mf .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:1.2rem}
+.mf .stack{display:flex;flex-direction:column;gap:1.2rem}
+.mf .note{padding:1.3rem 1.6rem}
+.mf .note p{font-size:1.18rem;line-height:1.6}
+.mf .note h4{font:600 .78rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pc);margin-bottom:.6rem}
+.mf .note.sm p{font-size:1.1rem}
+.mf .close{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;padding:1.2rem 1.6rem;border-radius:1.1rem;background:linear-gradient(120deg,color-mix(in srgb,var(--pc) 22%,transparent),transparent);border:1px solid color-mix(in srgb,var(--pc) 40%,transparent)}
+.mf .close p{font-size:1.45rem;font-weight:600;letter-spacing:-.01em}
+.mf .badge{font:700 1rem var(--mono);letter-spacing:.08em;padding:.6rem 1.3rem;border-radius:3rem;background:var(--pc);color:#06080f;white-space:nowrap}
+.mf .by{display:flex;align-items:center;gap:.8rem;font:600 .85rem var(--mono);letter-spacing:.15em;color:var(--pc);text-transform:uppercase}
+.mf .by i{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#06080f;font:700 1rem var(--sans);font-style:normal;letter-spacing:0}
+@media (max-width:900px){.mf .cols{grid-template-columns:1fr}.mf .big{font-size:1.4rem;padding-left:2.4rem}.mf .close p{font-size:1.15rem}}
 @media (max-width:900px){.qopts{grid-template-columns:1fr}.qq{font-size:2rem}.cards5{flex-wrap:wrap}.p3,.theme-grid,.tech-grid{grid-template-columns:1fr}.th{grid-template-columns:1.5rem 8rem 1fr 2.5rem}.pname{font-size:3rem}.phead{flex-wrap:wrap}}
 @media (max-width:900px){
   html{font-size:13px}
@@ -785,6 +803,22 @@ S('dense',`
 <div class="kick rv">palabras para la líder</div>
 <h2 class="rv" style="--d:1">Lo que el equipo <span class="g">quiere decirte</span></h2>
 <div class="msgs">${MSGS.map(([n,t],i)=>`<div class="card msg2 rv" style="--d:${i+2};--pc:${COL[n]}"><p>${t}</p><div class="by"><i>${n[0]}</i>${n}</div></div>`).join('')}</div>`,['#34d399','#f472b6']);
+
+
+/* ---------- Mafe's message ---------- */
+S('dense',`
+<div class="kick rv">palabras para la líder · Mafe</div>
+<div class="mf">
+ <div class="big rv" style="--d:1">Un gran líder no solo guía y enseña, <em>también inspira con su ejemplo.</em> Porque más allá de un cargo, lo que realmente deja huella es la calidad humana, la confianza y la sencillez con la que hacemos más bonito el camino de quienes nos rodean.”</div>
+ <div class="cols">
+  <div class="card note rv" style="--d:2"><h4>Gracias, Stefania</h4><p>Quiero agradecerle por su confianza, su apoyo y por la manera tan especial de ser. Más allá de ser un jefe, se ha convertido en una persona cercana, alguien con quien se puede contar, de quien se aprende y a quien se le tiene un gran aprecio.</p></div>
+  <div class="stack">
+   <div class="card note sm rv" style="--d:3"><h4>☀️ Cómo enfrenta sus días</h4><p>En los días buenos, agradece y sonríe; y en los días malos, busca fuerzas para levantarse.</p></div>
+   <div class="card note sm rv" style="--d:4"><h4>🌧️ Cómo enfrenta las dificultades</h4><p>Aprende, se fortalece y sigue adelante, porque nunca se rinde.</p></div>
+  </div>
+ </div>
+ <div class="close rv" style="--d:5"><p>¡Gracias por su apoyo, sus enseñanzas y, sobre todo, por ser esa gran persona!</p><div class="by"><span class="badge">¡Eres un ejemplo!</span><i>M</i>Mafe</div></div>
+</div>`,['#f472b6','#fbbf24']);
 
 /* ---------- shareable cards ---------- */
 const cardCache={};
