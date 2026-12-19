@@ -421,7 +421,7 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 .mf .big{font-size:2.1rem;font-weight:600;letter-spacing:-.02em;line-height:1.35;position:relative;padding-left:3.4rem}
 .mf .big::before{content:"\201C";position:absolute;left:0;top:-.6rem;font:700 6rem/1 var(--sans);color:var(--pc);opacity:.5}
 .mf .big em{font-style:normal;color:var(--pc)}
-.mf .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:1.2rem}
+.mf .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:1.2rem}.mf .cols.one{grid-template-columns:1fr}.mf .cols.one .note{padding:1.5rem 1.8rem}.mf .cols.one .note p{font-size:1.3rem}
 .mf .stack{display:flex;flex-direction:column;gap:1.2rem}
 .mf .note{padding:1.3rem 1.6rem}
 .mf .note p{font-size:1.18rem;line-height:1.6}
@@ -430,6 +430,7 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 .mf .close{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;padding:1.2rem 1.6rem;border-radius:1.1rem;background:linear-gradient(120deg,color-mix(in srgb,var(--pc) 22%,transparent),transparent);border:1px solid color-mix(in srgb,var(--pc) 40%,transparent)}
 .mf .close p{font-size:1.45rem;font-weight:600;letter-spacing:-.01em}
 .mf .badge{font:700 1rem var(--mono);letter-spacing:.08em;padding:.6rem 1.3rem;border-radius:3rem;background:var(--pc);color:#06080f;white-space:nowrap}
+.mf.mfl{gap:1.8rem}.mf.mfl .big{font-size:3rem;padding-left:4.2rem}.mf.mfl .big::before{font-size:7.5rem}.mf.mfl .cols.one .note{padding:1.8rem 2.2rem}.mf.mfl .cols.one .note p{font-size:1.55rem}.mf.mfl .close{padding:1.6rem 2rem}.mf.mfl .close p{font-size:1.7rem}
 .mf .by{display:flex;align-items:center;gap:.8rem;font:600 .85rem var(--mono);letter-spacing:.15em;color:var(--pc);text-transform:uppercase}
 .mf .by i{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#06080f;font:700 1rem var(--sans);font-style:normal;letter-spacing:0}
 @media (max-width:900px){.mf .cols{grid-template-columns:1fr}.mf .big{font-size:1.4rem;padding-left:2.4rem}.mf .close p{font-size:1.15rem}}
@@ -795,15 +796,15 @@ S('dense',`
 
 
 /* ---------- team messages for the leader ---------- */
-const MSGS=[
- ['Ximena','Tefa, muchas gracias por la valiosa labor que has hecho desde que llegaste al equipo. Es muy notorio el cambio en la organización y distribución de responsabilidades. Estos cambios hacen una gran diferencia en el día a día y facilitan nuestra labor más de lo que uno podría dimensionar.'],
- ['Daniel','Tefa, gracias por todo lo que nos has enseñado en este tiempo, todo lo que nos has animado e impulsado a aprender y mantenernos en constante crecimiento y aprendizaje. Tienes grandes dotes de líder y gracias a ello hemos logrado impulsar y mejorar nuestras labores. Gracias.']
-];
-S('dense',`
-<div class="kick rv">palabras para la líder</div>
-<h2 class="rv" style="--d:1">Lo que el equipo <span class="g">quiere decirte</span></h2>
-<div class="msgs">${MSGS.map(([n,t],i)=>`<div class="card msg2 rv" style="--d:${i+2};--pc:${COL[n]}"><p>${t}</p><div class="by"><i>${n[0]}</i>${n}</div></div>`).join('')}</div>`,['#34d399','#f472b6']);
-
+const msgSlide=(n,big,card,close,badge)=>S('dense',`
+<div class="kick rv">palabras para la líder · ${n}</div>
+<div class="mf mfl" style="--pc:${COL[n]}">
+ <div class="big rv" style="--d:1">${big}</div>
+ <div class="cols one"><div class="card note rv" style="--d:2"><h4>${card[0]}</h4><p>${card[1]}</p></div></div>
+ <div class="close rv" style="--d:3"><p>${close}</p><div class="by">${badge?`<span class="badge">${badge}</span>`:''}<i>${n[0]}</i>${n}</div></div>
+</div>`,[COL[n],'#34d399']);
+msgSlide('Ximena','Es muy notorio el cambio en la <em>organización y distribución de responsabilidades.</em>”',['En el día a día','Estos cambios hacen una gran diferencia en el día a día y facilitan nuestra labor más de lo que uno podría dimensionar.'],'Tefa, muchas gracias por la valiosa labor que has hecho desde que llegaste al equipo.','¡Gracias, Tefa!');
+msgSlide('Daniel','Tienes grandes dotes de líder y gracias a ello hemos logrado <em>impulsar y mejorar nuestras labores.</em>”',['Lo que nos has enseñado','Tefa, gracias por todo lo que nos has enseñado en este tiempo, todo lo que nos has animado e impulsado a aprender y mantenernos en constante crecimiento y aprendizaje.'],'Gracias.','');
 
 /* ---------- Mafe's message ---------- */
 S('dense',`
