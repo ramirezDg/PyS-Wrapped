@@ -341,6 +341,14 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 .lead .tiles{grid-template-columns:repeat(4,1fr);margin-top:0;gap:.9rem}
 .lead .tile{padding:1.2rem 1.3rem}.lead .tile .n{font-size:3rem}
 @media (max-width:900px){.lead{grid-template-columns:1fr}.orb{width:16rem;height:16rem}.orb .sat{transform:rotate(var(--r)) translateY(-8rem)}.lead h2{font-size:3.6rem}.lead .tiles{grid-template-columns:1fr 1fr}}
+
+/* team messages */
+.msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(26rem,1fr));gap:1.4rem;margin-top:1.6rem;max-width:88rem}
+.msg2{padding:1.8rem 2.1rem 1.6rem;position:relative;--pc:var(--a)}
+.msg2::before{content:"\201C";position:absolute;top:.5rem;left:1.5rem;font:700 5.5rem/1 var(--sans);color:var(--pc);opacity:.4}
+.msg2 p{font-size:1.2rem;line-height:1.6;margin-top:2.2rem;color:var(--ink)}
+.msg2 .by{display:flex;align-items:center;gap:.8rem;margin-top:1.3rem;font:600 .85rem var(--mono);letter-spacing:.15em;color:var(--pc);text-transform:uppercase}
+.msg2 .by i{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#06080f;font:700 1rem var(--sans);font-style:normal;letter-spacing:0}
 @media (max-width:900px){.qopts{grid-template-columns:1fr}.qq{font-size:2rem}.cards5{flex-wrap:wrap}.p3,.theme-grid,.tech-grid{grid-template-columns:1fr}.th{grid-template-columns:1.5rem 8rem 1fr 2.5rem}.pname{font-size:3rem}.phead{flex-wrap:wrap}}
 @media (max-width:900px){
   html{font-size:13px}
@@ -649,6 +657,17 @@ S('dense',`
   </div>
  </div>
 </div>`,['#34d399','#22d3ee']);
+
+
+/* ---------- team messages for the leader ---------- */
+const MSGS=[
+ ['Ximena','Tefa, muchas gracias por la valiosa labor que has hecho desde que llegaste al equipo. Es muy notorio el cambio en la organización y distribución de responsabilidades. Estos cambios hacen una gran diferencia en el día a día y facilitan nuestra labor más de lo que uno podría dimensionar.'],
+ ['Daniel','Tefa, gracias por todo lo que nos has enseñado en este tiempo, todo lo que nos has animado e impulsado a aprender y mantenernos en constante crecimiento y aprendizaje. Tienes grandes dotes de líder y gracias a ello hemos logrado impulsar y mejorar nuestras labores. Gracias.']
+];
+S('dense',`
+<div class="kick rv">palabras para la líder</div>
+<h2 class="rv" style="--d:1">Lo que el equipo <span class="g">quiere decirte</span></h2>
+<div class="msgs">${MSGS.map(([n,t],i)=>`<div class="card msg2 rv" style="--d:${i+2};--pc:${COL[n]}"><p>${t}</p><div class="by"><i>${n[0]}</i>${n}</div></div>`).join('')}</div>`,['#34d399','#f472b6']);
 
 /* ---------- shareable cards ---------- */
 const cardCache={};
