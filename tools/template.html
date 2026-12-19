@@ -75,9 +75,18 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 .term b{color:#39d353}
 .cursor{display:inline-block;width:.6rem;height:1.1rem;background:var(--a);vertical-align:-.2rem;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.mega{font-size:15rem;line-height:.8;font-weight:700;letter-spacing:-.06em;position:relative;display:inline-block}
-.mega.o{-webkit-text-stroke:2px var(--ink);color:transparent;font-size:10.5rem;letter-spacing:-.04em;margin-top:.6rem}
-.mega:not(.o){margin-bottom:.2em}
+.mega{font-size:15rem;line-height:.8;font-weight:700;letter-spacing:-.025em;position:relative;display:inline-block}
+.mega.o{-webkit-text-stroke:2px var(--ink);color:transparent;font-size:10.5rem;letter-spacing:.015em;margin-top:.6rem}
+.mega:not(.o){margin-bottom:.24em;padding-right:.06em}
+.mega .lt{display:inline-block;-webkit-text-stroke:2px var(--ink);color:transparent;opacity:0}
+.mega:not(.o) .g{background:linear-gradient(100deg,var(--a),var(--b),#fff 45%,var(--b),var(--a));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:.06em .08em .3em 0;margin:-.06em 0 -.3em;opacity:0}
+.slide.active .mega:not(.o) .g{animation:pysin 1.2s cubic-bezier(.2,.9,.3,1) .3s both,shimmer 5s linear 1.5s infinite,glowp 3.5s ease-in-out 1.5s infinite}
+.slide.active .mega .lt{animation:ltin .9s cubic-bezier(.2,.9,.3,1.25) both,wave 5.5s ease-in-out infinite;animation-delay:calc(.8s + var(--i)*.08s),calc(2.6s + var(--i)*.16s)}
+@keyframes pysin{from{opacity:0;filter:blur(22px) drop-shadow(0 0 0 transparent);transform:scale(.82) translateY(1.5rem)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:-300% 0}}
+@keyframes glowp{50%{filter:drop-shadow(0 0 70px color-mix(in srgb,var(--a) 85%,transparent))}}
+@keyframes ltin{from{opacity:0;transform:translateY(55%) rotateX(-80deg) scale(.9)}to{opacity:1;transform:none}}
+@keyframes wave{0%,40%,100%{color:transparent;text-shadow:none}12%,24%{color:color-mix(in srgb,var(--a) 88%,transparent);text-shadow:0 0 26px var(--a)}}
 .mega .g{filter:drop-shadow(0 0 40px color-mix(in srgb,var(--a) 50%,transparent))}
 .year{font:600 2.2rem var(--mono);letter-spacing:.4em;margin-top:2rem;color:var(--mut)}
 .sub{font-size:1.4rem;color:var(--mut);max-width:34rem;margin-top:1.6rem;line-height:1.45}
@@ -366,7 +375,7 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
   .cardp .cv canvas{height:26rem}.cardp .cv{min-height:26rem}.cards5{gap:1.6rem}
   .lead .tiles{grid-template-columns:1fr 1fr}.lead .msg{font-size:1.2rem}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.mega .lt,.mega:not(.o) .g{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -415,7 +424,7 @@ const S=(cls,html,theme,h={})=>slides.push({cls,html,theme,...h});
 S('s-intro',`
 <div class="term rv" style="--d:0"><b>$</b> <span id="typed"></span><span class="cursor"></span></div>
 <div class="mega rv" style="--d:1"><span class="g">PyS</span></div>
-<div class="mega o rv" style="--d:2">WRAPPED</div>
+<div class="mega o rv" style="--d:2">${[...'WRAPPED'].map((c,i)=>`<span class="lt" style="--i:${i}">${c}</span>`).join('')}</div>
 <div class="year rv" style="--d:3">2 0 2 6</div>
 <p class="sub rv" style="--d:4">Un año completo de tickets y commits del equipo de desarrollo. Veámoslo juntos.</p>
 <div class="go rv" style="--d:5">PRESIONA → PARA EMPEZAR <span>⟶</span></div>`,['#22d3ee','#a78bfa']);
