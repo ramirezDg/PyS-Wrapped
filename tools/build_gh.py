@@ -21,7 +21,7 @@ pr={'total':len(P),'merged':len(merged),'closed':sum(1 for x in P if x['state']=
  'medMin':round(st.median(mins),1),'under1h':sum(1 for m in mins if m<=60),'over1d':sum(1 for m in mins if m>1440),
  'add':sum(x['add'] for x in P),'del':sum(x['del'] for x in P),'medSize':int(st.median(size)),'files':sum(x['files'] for x in P),
  'byMonth':by_month,'byAuthor':by_author,'byBase':dict(sorted(base.items(),key=lambda kv:-kv[1])),'byRepo':dict(sorted(repos.items(),key=lambda kv:-kv[1])),
- 'reviewed':reviewed,'reviews':sum(len(x['reviews']) for x in P),'comments':sum(len(x['comments']) for x in P)}
+ 'firstPR':min(x['created'] for x in P)[:10],'flowStart':min(x['created'] for x in P if x['created'][5:7]>='10')[:10],'reviewed':reviewed,'reviews':sum(len(x['reviews']) for x in P),'comments':sum(len(x['comments']) for x in P)}
 R=[r for r in G['runs'] if r['res']!='skipped']
 wf={}
 for r in R:

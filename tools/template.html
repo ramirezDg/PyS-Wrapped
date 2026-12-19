@@ -370,6 +370,51 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.4rem}
 .grid2 .mb{grid-template-columns:1.4rem 10rem 1fr 3.6rem;margin:.55rem 0}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}.grid2 .mb{grid-template-columns:1.2rem 7rem 1fr 3rem}}
+
+/* timeline */
+.tl{position:relative;display:flex;height:25rem;margin-top:1rem}
+.tl::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 16px color-mix(in srgb,var(--a) 60%,transparent)}
+.tli{flex:1;position:relative;min-width:0}
+.tli .dot{position:absolute;left:50%;top:50%;width:1.1rem;height:1.1rem;margin:-.55rem;border-radius:50%;background:var(--a);box-shadow:0 0 0 .3rem color-mix(in srgb,var(--a) 25%,transparent),0 0 20px var(--a)}
+.tli .c{position:absolute;left:50%;transform:translateX(-50%);width:14.5rem;text-align:center}
+.tli:nth-child(odd) .c{bottom:calc(50% + 1.8rem)}.tli:nth-child(even) .c{top:calc(50% + 1.8rem)}
+.tli .c::after{content:"";position:absolute;left:50%;width:1px;height:1.1rem;background:var(--line)}
+.tli:nth-child(odd) .c::after{top:100%}.tli:nth-child(even) .c::after{bottom:100%}
+.tli .dt{font:600 .72rem var(--mono);letter-spacing:.18em;color:var(--a);text-transform:uppercase}
+.tli .tt{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin:.35rem 0 .25rem;line-height:1.15}
+.tli .dd{font-size:.9rem;color:var(--mut);line-height:1.4}
+/* goals */
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.6rem}
+.goal{padding:1.5rem 1.8rem}
+.goal h3{font-size:1.45rem;letter-spacing:-.02em;margin-bottom:.3rem}
+.goal .why{font-size:.92rem;color:var(--mut);margin-bottom:1.1rem;line-height:1.4}
+.goal .nums{display:flex;align-items:baseline;gap:1rem}
+.goal .nums small{font:600 .65rem var(--mono);letter-spacing:.2em;color:var(--mut);display:block;margin-bottom:.15rem}
+.goal .nums b{font-size:2.6rem;letter-spacing:-.04em}.goal .nums .arrow{color:var(--mut);font-size:1.6rem}
+.goal .nums .tg b{color:var(--a)}
+.gbar{position:relative;height:.55rem;border-radius:1rem;background:rgba(255,255,255,.08);margin-top:1rem}
+.gbar i{position:absolute;left:0;top:0;bottom:0;border-radius:1rem;background:linear-gradient(90deg,var(--a),var(--b))}
+.gbar u{position:absolute;top:-.3rem;bottom:-.3rem;width:3px;border-radius:2px;background:#fff;box-shadow:0 0 10px #fff;text-decoration:none}
+/* menu */
+.menu{position:fixed;inset:0;z-index:40;background:rgba(5,8,16,.99);display:none;padding:4.5rem 7vw 3rem;overflow-y:auto}
+.menu.open{display:block;animation:fadein .3s}
+.mhead{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
+.mhead h3{font-size:2.6rem;letter-spacing:-.03em;flex:1}
+.mswitch{display:flex;align-items:center;gap:.8rem;font:600 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);cursor:pointer}
+.mswitch input{appearance:none;width:2.8rem;height:1.5rem;border-radius:2rem;background:rgba(255,255,255,.14);position:relative;cursor:pointer;transition:.25s}
+.mswitch input::after{content:"";position:absolute;left:.18rem;top:.18rem;width:1.14rem;height:1.14rem;border-radius:50%;background:#fff;transition:.25s}
+.mswitch input:checked{background:linear-gradient(90deg,var(--a),var(--b))}.mswitch input:checked::after{left:1.48rem}
+.mclose{all:unset;cursor:pointer;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:1rem}
+.mclose:hover{background:rgba(255,255,255,.14)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1rem}
+.mch{all:unset;cursor:pointer;box-sizing:border-box;padding:1.2rem 1.4rem;border-radius:1.1rem;border:1px solid var(--line);background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:.3rem;transition:.25s;--pc:var(--a)}
+.mch:hover{transform:translateY(-3px);border-color:var(--pc);box-shadow:0 0 28px color-mix(in srgb,var(--pc) 25%,transparent)}
+.mch.cur{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 10%,transparent)}
+.mch .n{font:600 .75rem var(--mono);letter-spacing:.2em;color:var(--pc)}
+.mch .nm{font-size:1.4rem;font-weight:700;letter-spacing:-.02em}
+.mch .ct{font:.78rem var(--mono);color:var(--mut)}
+.seg.skip{opacity:.25}
+@media (max-width:900px){.tl{flex-direction:column;height:auto;padding-left:1.8rem;gap:1.2rem}.tl::before{left:.5rem;right:auto;top:0;bottom:0;width:2px;height:auto}.tli .dot{left:.5rem;top:.3rem;margin:0 0 0 -.55rem}.tli .c{position:static;transform:none;width:auto;text-align:left}.tli .c::after{display:none}.goals{grid-template-columns:1fr}.mhead h3{font-size:1.8rem}}
 @media (max-width:900px){.qopts{grid-template-columns:1fr}.qq{font-size:2rem}.cards5{flex-wrap:wrap}.p3,.theme-grid,.tech-grid{grid-template-columns:1fr}.th{grid-template-columns:1.5rem 8rem 1fr 2.5rem}.pname{font-size:3rem}.phead{flex-wrap:wrap}}
 @media (max-width:900px){
   html{font-size:13px}
@@ -394,8 +439,9 @@ h2 small{display:block;font-size:1.25rem;font-weight:400;letter-spacing:0;color:
 <canvas id="bg"></canvas><div class="blob b1"></div><div class="blob b2"></div><div class="vignette"></div><div class="grain"></div>
 <div class="top"><div class="segs" id="segs"></div><div class="brand"><span><span class="dot"></span><b>PyS</b> · Proyectos y Soluciones TI</span><span id="cnt">01 / 13</span></div></div>
 <div id="stage"></div>
-<div class="hint"><kbd>←</kbd><kbd>→</kbd> navegar · <kbd>F</kbd> pantalla completa · <kbd>A</kbd> auto · <kbd>M</kbd> música</div>
-<div class="nav"><button id="snd" title="Música (M)">♪</button><button id="auto" title="Auto-avance (A)">▶</button><button id="fs" title="Pantalla completa (F)">⛶</button><button id="prev">←</button><button id="next">→</button></div>
+<div class="hint"><kbd>←</kbd><kbd>→</kbd> navegar · <kbd>F</kbd> pantalla completa · <kbd>A</kbd> auto · <kbd>M</kbd> música · <kbd>I</kbd> índice</div>
+<div class="nav"><button id="menuBtn" title="Índice (I)">☰</button><button id="snd" title="Música (M)">♪</button><button id="auto" title="Auto-avance (A)">▶</button><button id="fs" title="Pantalla completa (F)">⛶</button><button id="prev">←</button><button id="next">→</button></div>
+<div class="menu" id="menu"><div class="mhead"><h3>Capítulos</h3><label class="mswitch"><input type="checkbox" id="shortToggle"><span id="shortLbl">Modo corto</span></label><button class="mclose" id="mclose" title="Cerrar (Esc)">✕</button></div><div class="mgrid" id="mgrid"></div></div>
 <div class="tip" id="tip"></div>
 <canvas id="confetti"></canvas>
 
@@ -451,6 +497,24 @@ S('',`
  <div class="card tile rv" style="--d:5"><div class="t">Días con commits</div><div class="n g" data-count="${C.activeDays}">0</div><div class="l">días distintos del año</div></div>
 </div>
 <div class="ratio rv" style="--d:6">→ por cada ticket, el equipo hizo <b>${fmt(C.total/T.total,1)}</b> commits.</div>`,['#22d3ee','#60a5fa']);
+
+
+/* ---------- timeline ---------- */
+{const cdays=Object.keys(C.days).sort(),tot=d=>Object.values(C.days[d]).reduce((a,b)=>a+b,0),rec=cdays.reduce((a,b)=>tot(b)>tot(a)?b:a),tdays=Object.keys(T.days).sort();
+ const octM=C.months.indexOf(Math.max(...C.months));
+ const ev=[
+  {d:tdays[0],t:'Primer ticket del año',x:'Arranca el soporte de 2026.'},
+  {d:cdays[0],t:'Primer commit del año',x:'Empieza la historia en el código.'},
+  {d:`2026-${String(peakM[0]+1).padStart(2,'0')}-15`,lab:cap(MESL[peakM[0]]),t:'Pico de tickets',x:`${T.months[peakM[0]]} tickets en el mes.`},
+  {d:`2026-${String(octM+1).padStart(2,'0')}-15`,lab:cap(MESL[octM]),t:'El mes más intenso',x:`${fmt(C.months[octM])} commits y ${T.months[octM]} tickets.`},
+  {d:rec,t:'Día récord de commits',x:`${fmt(tot(rec))} commits en un solo día.`},
+  {d:D.gh.pr.flowStart,t:'Nacen los PRs y el CI/CD',x:'Pull requests y pruebas automáticas.'},
+  {d:'9999',lab:'Hoy',t:'Así cerramos',x:`${fmt(C.total)} commits y ${fmt(T.total)} tickets.`}
+ ].sort((a,b)=>a.d<b.d?-1:1);
+ S('',`
+<div class="kick rv">el año en una línea</div>
+<h2 class="rv" style="--d:1">Los <span class="g">momentos</span> que marcaron 2026</h2>
+<div class="tl">${ev.map((e,i)=>`<div class="tli rv" style="--d:${i+2}"><div class="dot"></div><div class="c"><div class="dt">${e.lab||dshort(e.d)}</div><div class="tt">${e.t}</div><div class="dd">${e.x}</div></div></div>`).join('')}</div>`,['#22d3ee','#a78bfa'])}
 
 S('',`
 <div class="kick rv">tickets mes a mes</div>
@@ -766,6 +830,19 @@ S('dense',`
 document.addEventListener('click',e=>{const b=e.target.closest('.cardp');if(!b)return;const k=b.dataset.k,cv=cardCache[k];if(!cv)return;
   cv.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`pys-wrapped-2026-${k.toLowerCase()}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)});SND.good()});
 
+
+/* ---------- goals 2027 ---------- */
+{const okPct=Math.round(CI.ok/CI.runs*100),revPct=Math.round(PR.reviewed/PR.total*100),prRepos=Object.keys(PR.byRepo).length,allRepos=reposN,samePct=Math.round(T.same/T.total*100);
+ const goals=[
+  ['Revisiones cruzadas','Que más PRs pasen por los ojos de otra persona antes de fusionarse.',`${revPct}%`,'50%',`${PR.reviewed} de ${PR.total} PRs`,revPct,50],
+  ['CI más verde','Menos fallos en las pruebas automáticas y despliegues más estables.',`${okPct}%`,'85%',`${CI.ok} de ${CI.runs} ejecuciones`,okPct,85],
+  ['PRs en todos los repos','Llevar el flujo de PRs y CI/CD más allá de ayudando-v2.',`${prRepos} de ${allRepos}`,`${allRepos} de ${allRepos}`,'repositorios con PRs',prRepos/allRepos*100,100],
+  ['Soporte más ágil','Resolver más tickets el mismo día en que llegan.',`${samePct}%`,'35%',`${T.same} de ${T.total} tickets`,samePct,35]];
+ S('',`
+<div class="kick rv">metas 2027</div>
+<h2 class="rv" style="--d:1">Lo que viene: <span class="g">cuatro metas</span><small>Propuestas a partir de los datos del año, para ajustar y acordar entre todos.</small></h2>
+<div class="goals">${goals.map(([t,w,h,m,sub,hp,mp],i)=>`<div class="card goal rv" style="--d:${i+2}"><h3>${t}</h3><div class="why">${w}</div><div class="nums"><div><small>HOY</small><b>${h}</b></div><span class="arrow">→</span><div class="tg"><small>META</small><b>${m}</b></div></div><div class="gbar"><i class="fill" data-vw="${hp}" style="--d:${i}"></i><u style="left:${mp}%"></u></div><div class="foot" style="margin-top:.7rem">${sub}</div></div>`).join('')}</div>`,['#fbbf24','#34d399'])}
+
 S('s-end',`
 <div class="kick rv" style="justify-content:center">fin del wrapped</div>
 <h2 class="rv" style="--d:1">Gracias, <span class="g">equipo</span></h2>
@@ -818,7 +895,7 @@ function enter(i){const el=slides[i].el;
     $$('[data-vw]',el).forEach(b=>{b.style.setProperty('--v',b.dataset.vw+'%');if(b.tagName==='I'&&b.parentElement.classList.contains('stack')||b.parentElement.classList.contains('share'))b.style.width=b.dataset.vw+'%'});
   }));
   if(i===0)typeIntro();
-  if(i===6)renderHM(true);
+  if(i===HMI)renderHM(true);
   slides[i].onEnter&&slides[i].onEnter(el);
   if(i===slides.length-1){burst();SND.finale()}
 }
@@ -831,24 +908,47 @@ function go(i){i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;const
   const th=slides[i].theme;document.documentElement.style.setProperty('--a',th[0]);document.documentElement.style.setProperty('--b',th[1]);
   netColor=th[0];if(prev>=0)SND.blip();$('#cnt').textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
   enter(i);if(auto)resetAuto();}
-$('#next').onclick=()=>go(cur+1);$('#prev').onclick=()=>go(cur-1);
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
 addEventListener('keydown',e=>{
+  if($('#menu').classList.contains('open')){if(e.key==='Escape'||e.key==='i'||e.key==='I')closeMenu();return}
+  if(e.key==='i'||e.key==='I'){openMenu();return}
   if(cur===quizIdx&&['Enter',' '].includes(e.key)&&$('#qn')){e.preventDefault();$('#qn').click();return}
   if(cur===quizIdx&&/^[1-4]$/.test(e.key)){QZ.pick(+e.key-1);return}
   if(e.key==='m'||e.key==='M')SND.toggle();else
-  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
-  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();step(1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();step(-1)}
   else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
   else if(e.key==='f'||e.key==='F')toggleFS();else if(e.key==='a'||e.key==='A')toggleAuto();});
 function toggleFS(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 $('#fs').onclick=toggleFS;$('#snd').onclick=()=>SND.toggle();
 let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1))},{passive:true});
-addEventListener('wheel',(()=>{let lock=0;return e=>{if(e.target.closest('.hmwrap'))return;if(Date.now()<lock||Math.abs(e.deltaY)<25)return;lock=Date.now()+900;go(cur+(e.deltaY>0?1:-1))}})(),{passive:true});
-let auto=false,autoT;function resetAuto(){clearTimeout(autoT);autoT=setTimeout(()=>{cur<slides.length-1?go(cur+1):toggleAuto()},11000)}
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)step(d<0?1:-1)},{passive:true});
+addEventListener('wheel',(()=>{let lock=0;return e=>{if(e.target.closest('.hmwrap'))return;if(Date.now()<lock||Math.abs(e.deltaY)<25)return;lock=Date.now()+900;step(e.deltaY>0?1:-1)}})(),{passive:true});
+let auto=false,autoT;function resetAuto(){clearTimeout(autoT);autoT=setTimeout(()=>{cur<slides.length-1?step(1):toggleAuto()},11000)}
 function toggleAuto(){auto=!auto;$('#auto').classList.toggle('on',auto);$('#auto').textContent=auto?'❚❚':'▶';auto?resetAuto():clearTimeout(autoT)}
 $('#auto').onclick=toggleAuto;
 $('#replay').onclick=()=>{go(0)};
+
+
+/* ---------- chapters + short mode ---------- */
+const mk=m=>slides.findIndex(x=>x.html.includes(m));
+const HMI=mk('id="cells"');
+const CH=[['Inicio',0],['Tickets',mk('tickets mes a mes')],['Commits',HMI],['Personas',mk('Perfil · @')],['Sondeo y tecnologías',mk('sondeo de commits')],['GitHub',mk('class="kick rv">pull requests')],['Trivia',mk('trivia de equipo')],['Ritmo y tipos',mk('el ritmo del equipo')],['Premios y gratitud',mk('los premios')],['Metas y cierre',mk('metas 2027')]].filter(c=>c[1]>=0).sort((a,b)=>a[1]-b[1]);
+const SHORT=new Set([0,mk('el año en números'),mk('el año en una línea'),mk('cierre de tickets'),HMI,mk('class="kick rv">tecnologías'),mk('class="kick rv">pull requests'),mk('los premios'),mk('el motor del equipo'),mk('palabras para la líder'),mk('metas 2027'),slides.length-1].filter(x=>x>=0));
+let shortMode=false;
+function step(d){let i=cur+d;if(shortMode)while(i>0&&i<slides.length-1&&!SHORT.has(i))i+=d;go(i)}
+function chOf(i){let k=0;CH.forEach((c,j)=>{if(c[1]<=i)k=j});return k}
+function buildMenu(){const grid=$('#mgrid');
+  grid.innerHTML=CH.map(([n,st],j)=>{const en=j+1<CH.length?CH[j+1][1]:slides.length,cnt=shortMode?[...SHORT].filter(x=>x>=st&&x<en).length:en-st;
+    return `<button class="mch ${chOf(cur)===j?'cur':''}" data-i="${st}" style="--pc:${slides[st].theme[0]}"><span class="n">${String(j+1).padStart(2,'0')}</span><span class="nm">${n}</span><span class="ct">${cnt===0?'fuera del modo corto':cnt+' diapositiva'+(cnt===1?'':'s')}</span></button>`}).join('');
+  $('#shortLbl').textContent=`Modo corto · ${SHORT.size} diapositivas`;
+  slides.forEach((s,i)=>s.seg.classList.toggle('skip',shortMode&&!SHORT.has(i)))}
+function openMenu(){buildMenu();$('#menu').classList.add('open')}
+function closeMenu(){$('#menu').classList.remove('open')}
+$('#menuBtn').onclick=openMenu;$('#mclose').onclick=closeMenu;
+$('#shortToggle').onchange=e=>{shortMode=e.target.checked;buildMenu()};
+$('#mgrid').onclick=e=>{const b=e.target.closest('.mch');if(!b)return;closeMenu();go(+b.dataset.i)};
+$('#menu').addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
 
 /* intro typing */
 let typing=0;function typeIntro(){const t=$('#typed'),txt='pys --wrapped --year 2026 --team all';const id=++typing;t.textContent='';let i=0;
